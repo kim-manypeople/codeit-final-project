@@ -189,9 +189,9 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 /* ───────── 데이터 (UT 팀이 바꿔도 되는 값) ───────── */
 const IMG='/img/';
 const TYPES=[
- {id:'standard',name:'스탠다드 룸',img:IMG+'standard.jpg',base:2,max:3,price:50000,struct:'2인 침대 1개, 샤워 부스',feat:'창가 테이블',floor:4,rooms:['401','402','405','407']},
- {id:'deluxe',name:'디럭스 룸',img:IMG+'deluxe.jpg',base:2,max:3,price:60000,struct:'2인 침대 1개, 욕조',feat:'스타일러, 1인 소파 2개',floor:5,rooms:['501','502','503']},
- {id:'twin',name:'트윈 룸',img:IMG+'twin.jpg',base:2,max:2,price:60000,struct:'1인 침대 2개, 샤워 부스',feat:'스타일러',floor:3,rooms:['301','302']}
+ {id:'standard',name:'스탠다드',img:IMG+'standard.jpg',base:2,max:3,price:50000,struct:'2인 침대 1개, 샤워 부스',feat:'창가 테이블',floor:4,rooms:['401','402','405','407']},
+ {id:'deluxe',name:'디럭스 더블',img:IMG+'deluxe.jpg',base:2,max:3,price:60000,struct:'2인 침대 1개, 욕조',feat:'스타일러, 1인 소파 2개',floor:5,rooms:['501','502','503']},
+ {id:'twin',name:'디럭스 트윈',img:IMG+'twin.jpg',base:2,max:2,price:60000,struct:'1인 침대 2개, 샤워 부스',feat:'스타일러',floor:3,rooms:['301','302']}
 ];
 const QUICK={type:'deluxe',room:'502'};           /* 빠른 입실 때 배정되는 객실 (UT 재현성을 위해 고정) */
 const PERSON_FEE=10000, EXT_FEE=5000 /*30분당*/, CHECKOUT_H=10, CHECKIN_H=17;
