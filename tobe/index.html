@@ -194,7 +194,7 @@ const TYPES=[
  {id:'twin',name:'트윈 룸',img:IMG+'twin.jpg',base:2,max:2,price:60000,struct:'1인 침대 2개, 샤워 부스',feat:'스타일러',floor:3,rooms:['301','302']}
 ];
 const QUICK={type:'deluxe',room:'502'};           /* 빠른 입실 때 배정되는 객실 (UT 재현성을 위해 고정) */
-const NIGHT_FEE=30000, PERSON_FEE=10000, EXT_FEE=5000 /*30분당*/, CHECKOUT_H=10, CHECKIN_H=17;
+const PERSON_FEE=10000, EXT_FEE=5000 /*30분당*/, CHECKOUT_H=10, CHECKIN_H=17;
 const MAX_PEOPLE=4, MAX_NIGHTS=5, MAX_EXT=120, SIGN_OVER=50000, RETURN_SEC=10;
 const TERMS=[['숙박시설 이용 약관',['성인인 고객이 미성년자를 데리고 방문하여 결제하거나 결제 후 미성년자를 입실시킨 경우, 미성년자가 본 숙박시설의 서비스를 이용하거나 이용하려 하였다고 의심할 만한 합리적 이유가 있을 경우 등 숙박시설에 이를 고지하지 않음으로 인해 본 숙박시설에게 손해가 발생한 경우, 제12조 (고객의 성실고지의무)에 따라 발생하는 모든 책임은 고객이 부담하며 이로 인해 본 숙박시설에 발생한 손해는 고객이 배상하여야 합니다.','또한 이용 과정에서 허위 내용을 등록하거나 타인의 정보를 도용했을 경우, 제15조 (고객의 의무)에 따라 관련 법적 조치를 받을 수 있습니다.','제1조 (목적) 본 약관은 본 숙박시설과 고객 간의 권리와 의무에 대하여 규정함을 그 목적으로 합니다.','제2조 (용어의 정의) 본 약관에서 사용하는 용어의 정의는 다음과 같습니다.']],['미성년자 출입통제에 대한 동의',null]];
 
@@ -206,7 +206,7 @@ fresh();
 const won=n=>n.toLocaleString('ko-KR');
 const T=id=>TYPES.find(t=>t.id===(id||S.type));
 const WD='일월화수목금토';
-const stayPrice=t=>t.price+(S.nights-1)*NIGHT_FEE+Math.max(0,S.people-t.base)*PERSON_FEE;
+const stayPrice=t=>t.price*S.nights+Math.max(0,S.people-t.base)*PERSON_FEE;   /* 1박 요금 × 숙박일수 */
 const extFee=m=>m/30*EXT_FEE;
 const total=()=>stayPrice(T())+extFee(S.ext);
 function outDay(){const d=new Date();d.setDate(d.getDate()+S.nights);return d}
@@ -257,7 +257,7 @@ const stepper=(k,v,unit,minD,maxD)=>`<div class="stepper"><button class="pm${min
 function roomCard(){const t=T();return `<div class="card rc"><img src="${t.img}" alt="${t.name} 사진"><div class="in"><div class="nm"><span>${t.name}</span><em>${S.room}호실</em></div><div class="kv"><b>구조</b><span>${t.struct}</span></div><div class="kv"><b>특징</b><span>${t.feat}</span></div><div class="kv"><b>가격</b><span class="pr">${won(stayPrice(t))}원</span></div></div></div>`}
 function receipt(){const t=T(),xp=Math.max(0,S.people-t.base),xn=S.nights-1;
  const lines=[['기본 금액',`${won(t.price)} 원`]];
- if(xn)lines.push([`숙박 ${xn}일 추가`,`+${won(xn*NIGHT_FEE)} 원`]);
+ if(xn)lines.push([`숙박 ${xn}일 추가`,`+${won(xn*t.price)} 원`]);
  if(xp)lines.push([`인원 ${xp}명 추가`,`+${won(xp*PERSON_FEE)} 원`]);
  if(S.ext)lines.push([`체크아웃 연장 ${S.ext}분`,`+${won(extFee(S.ext))} 원`]);
  return `<div class="card rcpt"><div class="lb">결제 내역</div><div class="rn">${t.name} · ${S.room}호</div>${lines.map(([a,b])=>`<div class="rl"><b>${a}</b><span>${b}</span></div>`).join('')}<div class="rt"><b>총 결제 금액${S.pay?`<br>${S.pay==='card'?'카드':'현금'}`:''}</b><em>${won(total())}원</em></div></div>`}
