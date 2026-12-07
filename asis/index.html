@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>워크인 숙박 UT 프리토타입</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* VOICE: 실제 벤디트 키오스크와 똑같이 보이는 조용한 업무용 화면
+   IDEA: 모텔 로비 키오스크를 아이패드 11인치(834×1194) 세로 화면으로 옮긴 것
+   PICTURE: 객실 사진이 들어간 객실 카드, 단계별 결제 화면
+   COLOUR and TYPE: PDF 원안의 탄(#C4955F)·차콜·틸, 연회색 바탕 / Pretendard
+   LAYOUT: 834×1194 고정 스테이지를 화면에 맞춰 축소, 헤더·본문·하단 안내 3단 */
+:root{color-scheme:light;--tan:#C4955F;--tan-d:#A97B48;--dark:#2A2B2D;--teal:#6B9E9B;--bg:#F1F1F3;--ink:#1d1d1f;--sub:#8b8b90;--line:#e3e3e6;--red:#E03A3A}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#16171a;overflow:hidden}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none;touch-action:manipulation}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#stage{position:absolute;left:50%;top:50%;width:834px;height:1194px;transform-origin:center center;background:#fff;overflow:hidden;border-radius:6px}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;background:#fff}
+.scr.grey{background:var(--bg)}
+</style>
+</head>
+<body>
+<div id="stage">
+<style>
+/* 공통 크롬 */
+.hd{height:96px;flex:none;display:flex;align-items:flex-start;justify-content:space-between;position:relative}
+.hd .back{width:84px;height:84px;display:grid;place-items:center}
+.hd .clock{position:absolute;left:50%;top:26px;transform:translateX(-50%);font-size:26px;font-weight:600;color:#a8a8ad;letter-spacing:.5px;padding:4px 18px}
+.hd .home{width:84px;height:76px;background:var(--dark);border-bottom-left-radius:16px;display:grid;place-items:center}
+.hd.plain{height:90px}
+.ft{height:58px;flex:none;display:flex;align-items:center;gap:14px;padding:0 26px;font-size:15px;color:#333}
+.ft .b19{width:30px;height:30px;border-radius:50%;background:#3a3a3c;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.ft .tel{margin-left:56px}
+.body{flex:1;display:flex;flex-direction:column;padding:0 30px;min-height:0}
+.body>*{flex-shrink:0}
+.ttl{text-align:center;font-size:28px;font-weight:600;color:#9a9aa0;margin:2px 0 18px}
+.h1{font-size:34px;font-weight:700;text-align:center;letter-spacing:-.5px;line-height:1.3;margin:0}
+.p{font-size:18px;color:#6b6b70;text-align:center;line-height:1.55;margin:10px 0 0}
+.btn{height:72px;border-radius:12px;font-size:22px;font-weight:700;color:#fff;display:grid;place-items:center;box-shadow:0 3px 8px rgba(0,0,0,.12)}
+.btn.tan{background:var(--tan)}.btn.dark{background:var(--dark)}.btn.teal{background:var(--teal)}.btn.grey{background:#6f6f72}.btn.light{background:#b5b5b8}
+.btn.off{background:#e8e8ea;color:#c3c3c6;box-shadow:none;pointer-events:none}
+.btn:active{filter:brightness(.92)}
+.card{background:#fff;border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.ut{display:inline-flex;align-items:center;gap:8px;border:2px dashed #b9a07f;color:#8a6c49;background:#fbf6ef;border-radius:999px;padding:8px 16px;font-size:15px;font-weight:600}
+</style>
+
+<!-- 화면이 그려지는 자리 -->
+<div id="app"></div>
+
+<style>
+/* 메인 */
+.main-top{position:relative;display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:22px 24px 0}
+.main-top .clock{position:absolute;left:50%;top:22px;transform:translateX(-50%);font-size:26px;font-weight:600;color:#a8a8ad;padding:4px 18px}
+.lang{height:36px;padding:0 14px;border:1.5px solid #555;border-radius:999px;font-size:16px;display:grid;place-items:center}
+.lang.on{background:var(--tan);border-color:var(--tan);color:#fff}
+.mhead{text-align:center;padding:40px 0 34px}
+.mhead h1{font-size:46px;font-weight:800;margin:0 0 16px;letter-spacing:-1px}
+.mhead p{font-size:22px;margin:4px 0;color:#333}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:0 26px}
+.tile{border-radius:14px;color:#fff;font-size:34px;font-weight:700;display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.08)}
+.tile.big{height:300px}.tile.sm{height:140px}
+.t1{background:linear-gradient(160deg,#dcb47e,#cfa46c)}.t2{background:linear-gradient(160deg,#5a5c66,#474951)}
+.t3{background:linear-gradient(160deg,#a8bde0,#98b0d9)}.t4{background:linear-gradient(160deg,#3a3a3c,#5c5c5f)}
+.roomchk{margin:22px 26px 0;border-radius:14px 14px 0 0;background:#fff;box-shadow:0 -2px 14px rgba(0,0,0,.05);height:70px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:21px;color:#333}
+.banner{margin:0 26px;flex:1;border-radius:0 0 14px 14px;overflow:hidden;min-height:0}
+.banner img{width:100%;height:100%;object-fit:cover;display:block}
+</style>
+
+<style>
+/* 객실 선택 */
+.tabs{display:flex;gap:12px;padding:0 30px 22px;overflow-x:auto;scrollbar-width:none;flex:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;min-width:168px;height:72px;padding:0 24px;border:1.5px solid #cfcfd3;border-radius:12px;font-size:25px;color:#666;background:#f6f6f7}
+.tab.on{border-color:var(--tan);color:var(--tan);background:#fff;font-weight:600}
+.car-wrap{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
+.car{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 70px 18px;scrollbar-width:none;flex:none}
+.car::-webkit-scrollbar{display:none}
+.rc{flex:0 0 694px;scroll-snap-align:center;padding:30px 32px 32px}
+.rc .top{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:18px;border-bottom:1.5px solid #ddd}
+.rc .no{font-size:34px;font-weight:600}
+.rc .cap{font-size:18px;color:#888;margin-top:4px}
+.rc .pr{text-align:right;font-size:19px;color:#666}
+.rc .pr b{font-size:36px;color:var(--tan);font-weight:700;margin:0 4px 0 10px}
+.rc .pr .c2 b{font-size:26px}
+.rc .pr .c2{margin-top:6px}
+.rc .pr i{font-style:normal;font-weight:700;color:#222}
+.tm{display:flex;font-size:17px;color:#888;padding:18px 0 0;gap:0}
+.tm div{flex:1;display:flex;gap:22px}.tm div+div{border-left:1.5px solid #ddd;padding-left:30px}
+.tm span{color:#222}
+.amen{font-size:17px;color:#888;margin:16px 0 22px;display:flex;gap:22px}
+.amen span{color:#444}
+.rimg{width:100%;height:380px;border-radius:12px;object-fit:cover;display:block;border:1px solid #eee}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.rc .btn.teal{margin-top:16px;height:78px;font-size:21px}
+.arr{position:absolute;top:370px;width:56px;height:80px;display:grid;place-items:center}
+.arr.l{left:6px}.arr.r{right:6px}
+.arr.hide{visibility:hidden}
+.pg{text-align:center;font-size:24px;color:#666;margin-top:6px}
+</style>
+
+<style>
+/* 기간·인원·결제방식 선택 */
+.steppers{display:grid;grid-template-columns:repeat(3,1fr);padding:26px 0 28px;margin-bottom:20px}
+.st{text-align:center;padding:0 8px}.st+.st{border-left:1.5px solid #e0e0e3}
+.st h4{margin:0 0 18px;font-size:20px;font-weight:500;color:#555}
+.st .row{display:flex;align-items:center;justify-content:center;gap:12px}
+.st .v{font-size:32px;font-weight:600;min-width:92px}
+.st small{display:block;margin-top:14px;font-size:15px;color:#999}
+.pm{width:48px;height:48px;border-radius:50%;border:2px solid #333;display:grid;place-items:center;flex:none}
+.pm.dis{border-color:#d0d0d3;color:#d0d0d3}
+.pm svg{width:22px;height:22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;flex:1;min-height:0;margin-bottom:20px}
+.lc{padding:22px 22px}
+.lc .top{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:14px;border-bottom:1.5px solid #ddd}
+.lc .nm{font-size:21px;font-weight:700}.lc .cap{font-size:15px;color:#888}
+.lc .no{font-size:26px;color:var(--tan);font-weight:600}
+.lc img{width:100%;height:220px;object-fit:cover;border-radius:10px;margin:20px 0 18px;display:block}
+.kv{display:flex;gap:10px;font-size:16px;color:#888;margin:8px 0}.kv span{color:#222}
+.pc{padding:22px 24px;display:flex;flex-direction:column}
+.pc .lines{flex:1;overflow:auto;min-height:0}
+.pc h5{margin:0 0 8px;font-size:21px;font-weight:600;color:#444}
+.pc h5:not(:first-child){margin-top:16px}
+.li{display:flex;justify-content:space-between;font-size:19px;color:#555;padding:4px 0 4px 10px}
+.li::before{content:"└";margin-right:8px;color:#888}.li em{font-style:normal;flex:1}
+.note{font-size:15px;color:#888;line-height:1.5;margin-top:10px}
+.tot{border-top:1.5px solid #ddd;padding-top:16px;margin-top:10px}
+.tot .li{font-size:19px;align-items:baseline}.tot .li b{font-size:32px;color:var(--tan);font-weight:700}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}
+</style>
+
+<style>
+/* 약관 · 인원 · 성인 인증 · 추가 정보 */
+.terms{padding:20px 24px 18px;margin-bottom:22px}
+.terms .th{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1.5px solid #eee}
+.req{background:var(--tan);color:#fff;font-size:14px;font-weight:700;border-radius:999px;padding:4px 12px}
+.terms .th b{color:var(--tan);font-size:19px;font-weight:600;flex:1}
+.chk{display:flex;align-items:center;gap:8px;font-size:17px;color:#555}
+.chk i{width:26px;height:26px;border:2px solid #aaa;border-radius:5px;display:grid;place-items:center}
+.chk.on i{background:var(--tan);border-color:var(--tan)}
+.tbody{height:190px;overflow-y:auto;font-size:15px;color:#666;line-height:1.7;padding-top:12px;-webkit-user-select:text;user-select:text}
+.tbody p{margin:0 0 6px}
+.cnt{display:flex;align-items:center;justify-content:center;gap:56px;margin-top:20px}
+.cnt .pm{width:64px;height:64px}.cnt .v{font-size:56px;font-weight:700;min-width:70px;text-align:center}
+.idfig{display:block;margin:0 auto}
+.scanrow{display:flex;align-items:center;justify-content:center;gap:28px;margin:44px 0 52px}
+.scanbox{width:290px;height:210px;border-radius:6px;background:#c9c9cc;display:grid;place-items:center;position:relative;overflow:hidden}
+.scanbox::after{content:"";position:absolute;inset:14px;border:1.5px solid rgba(255,255,255,.5)}
+.spin{width:64px;height:64px;border-radius:50%;border:5px solid rgba(255,255,255,.4);border-top-color:var(--tan);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.badge19{width:84px;height:84px;border-radius:50%;border:6px solid var(--red);display:grid;place-items:center;font-size:38px;font-weight:800;margin:0 auto 22px}
+.okc{width:110px;height:110px;border-radius:50%;border:5px solid var(--tan);display:grid;place-items:center;margin:0 auto 34px}
+.bar{height:10px;border-radius:5px;background:#ececee;overflow:hidden}.bar i{display:block;height:100%;background:var(--tan);transition:width .5s}
+.dots{display:flex;align-items:flex-start;justify-content:center;gap:0;margin:0 auto 60px;width:420px}
+.dots .d{flex:none;width:130px;text-align:center;font-size:15px;color:#bbb}
+.dots .d i{display:block;width:16px;height:16px;border-radius:50%;background:#ccc;margin:0 auto 14px}
+.dots .d.on{color:var(--tan)}.dots .d.on i{background:var(--tan);box-shadow:0 0 0 5px #f2e6d6}
+.dots .ln{flex:1;height:1.5px;background:#ddd;margin-top:7px}
+.kp{display:grid;grid-template-columns:repeat(3,92px);gap:14px}
+.kp button{height:92px;border:2px solid #9a9a9e;border-radius:10px;font-size:34px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.kp button.s{font-size:17px;line-height:1.3}
+.kp button:active{background:#f2ebe1}
+.slots{display:flex;gap:16px;margin-bottom:60px}
+.slots span{width:78px;height:72px;border-bottom:2.5px solid #333;font-size:46px;font-weight:600;text-align:center;line-height:72px}
+.phone{font-size:38px;font-weight:600;letter-spacing:1px;border-bottom:2.5px solid #333;padding-bottom:12px;margin-bottom:44px;width:330px;white-space:nowrap}
+.phone .ph{color:#c6c6ca}
+.hint{font-size:16px;color:#555;line-height:1.6}
+</style>
+
+<style>
+/* 결제 · 키 발급 */
+.cardfig{display:block;margin:0 auto}
+.amt{display:flex;justify-content:space-between;align-items:center;padding:28px 34px;font-size:19px;color:#666}
+.amt b{font-size:40px;color:#111;font-weight:700}.amt b small{font-size:26px;font-weight:600}
+.sum{padding:24px 30px 28px}
+.sum .top{display:flex;align-items:baseline;gap:10px;padding-bottom:14px;border-bottom:1.5px solid #ddd}
+.sum .top b{font-size:24px}.sum .top small{font-size:15px;color:#888;flex:1}.sum .top em{font-style:normal;font-size:28px;font-weight:600;color:var(--tan)}
+.sum .g{display:grid;grid-template-columns:240px 1fr;gap:24px;margin-top:18px}
+.sum img{width:240px;height:150px;object-fit:cover;border-radius:8px}
+.van{width:420px;margin:-6px auto 0;border:3px solid #2b8ae6;background:#fff;height:64px;display:grid;place-items:center;font-size:17px;letter-spacing:2px;color:#222;position:relative;z-index:2}
+.big502{font-size:96px;font-weight:800;color:#3b2a14;text-align:center;line-height:1;margin:0 0 22px}
+.cd{text-align:center;color:#9a9aa0}.cd b{display:block;font-size:66px;font-weight:300;color:#9a9aa0}
+</style>
+
+<style>
+/* 모달 · 서명 · 진행자 패널 */
+.dim{position:absolute;inset:0;background:rgba(40,40,42,.55);display:grid;place-items:center;z-index:50}
+.modal{width:640px;background:#fff;border-radius:6px;padding:64px 30px 30px;text-align:center}
+.modal h3{font-size:32px;font-weight:700;margin:0 0 22px}
+.modal p{font-size:21px;color:#666;line-height:1.6;margin:0 0 64px}
+.modal .bt{display:grid;gap:16px}
+.sign{width:600px;background:#f3f3f3;border:1px solid #aaa;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.sign .sh{display:flex;justify-content:space-between;align-items:center;font-size:18px;margin-bottom:12px}
+.sign canvas{display:block;width:566px;height:300px;background:#fff;border:1px solid #999;touch-action:none}
+.sign .sb{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.toast{position:absolute;left:50%;bottom:110px;transform:translateX(-50%);background:rgba(30,30,32,.9);color:#fff;font-size:19px;padding:16px 28px;border-radius:999px;z-index:60;white-space:nowrap}
+.sbtn{height:50px;padding:0 20px;border-radius:10px;background:#fff;border:1.5px solid #ccc;font-size:16px;font-weight:600}
+</style>
+</div>
+
+<script>
+{
+/* ───────── 데이터 (UT 팀이 바꿔도 되는 값) ───────── */
+const TYPES=[
+ {id:'standard',name:'스탠다드',img:'/img/standard.jpg',base:2,max:3,card:50000,cash:45000,rooms:['401','402','405','407']},
+ {id:'deluxe',name:'디럭스',img:'/img/deluxe.jpg',base:2,max:3,card:60000,cash:55000,rooms:['501','502','503']},
+ {id:'twin',name:'트윈',img:'/img/twin.jpg',base:2,max:2,card:60000,cash:55000,rooms:['301','302']}
+];
+const AMEN='TV · 냉장고 · 에어컨 · 무료 Wi-Fi';
+const RETURN_SEC=10 /*키 발급 후 첫 화면 복귀*/, PERSON_FEE=10000, NIGHT_FEE=30000 /*연박 1일당, 객실 무관*/, EXT_FEE=5000 /*30분당*/, MAX_NIGHTS=5, MAX_EXT=120, CHECKOUT_H=10, SIGN_OVER=50000;
+
+/* ───────── 상태 ───────── */
+const $app=document.getElementById('app'), $stage=document.getElementById('stage');
+let S, stack=[], timers=[], sess=null;
+function fresh(){S={scr:'main',tab:0,idx:{},type:null,room:null,people:2,nights:1,ext:0,path:'',guests:2,adultDone:0,car:'',phone:'',signed:false,modal:null,signOpen:false,cd:RETURN_SEC,keyPct:0,terms:[false,false]}}
+fresh();
+const won=n=>n.toLocaleString('ko-KR');
+const pad=n=>String(n).padStart(2,'0');
+const T=()=>TYPES.find(t=>t.id===S.type);
+function inDate(){return new Date()}
+function outDate(){const d=new Date();d.setDate(d.getDate()+S.nights);d.setHours(CHECKOUT_H,0,0,0);d.setMinutes(S.ext);return d}
+const fmtS=d=>`${pad(d.getMonth()+1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const fmtL=d=>{const h=d.getHours();return `${pad(d.getMonth()+1)}/${pad(d.getDate())} ${h<12?'AM':'PM'} ${pad(h%12||12)}:${pad(d.getMinutes())}`};
+const clock=()=>{const d=new Date();return `${pad(d.getHours())}:${pad(d.getMinutes())}`};
+function price(){const t=T(),xp=Math.max(0,S.people-t.base),xn=S.nights-1,ext=S.ext/30*EXT_FEE;
+ return {t,xp,xn,ext,card:t.card+xp*PERSON_FEE+xn*NIGHT_FEE+ext,cash:t.cash+xp*PERSON_FEE+xn*NIGHT_FEE+ext}}
+
+/* ───────── 로그 ───────── */
+function log(type,detail){if(sess)sess.ev.push({t:Date.now()-sess.start,type,detail:detail||''})}
+function goal(){if(sess&&!sess.goalAt){sess.goalAt=Date.now()-sess.start;log('goal',S.scr)}}
+
+/* ───────── 이동 ───────── */
+function clearT(){timers.forEach(clearTimeout);timers.forEach(clearInterval);timers=[]}
+function go(scr,reset){if(scr==='keyDone'&&sess&&sess.task!==2)goal();clearT();if(reset)stack=[];else if(S.scr!==scr)stack.push(S.scr);S.scr=scr;S.modal=null;S.signOpen=false;log('screen',scr);render()}
+function back(){clearT();log('back',S.scr);S.scr=stack.pop()||'main';S.modal=null;render()}
+function home(){log('home',S.scr);clearT();const k={type:null,room:null,people:2,nights:1,ext:0,path:'',adultDone:0,car:'',phone:'',signed:false,terms:[false,false]};Object.assign(S,k);go('main',true)}
+function modal(m){S.modal=m;render()}
+let toastT;function toast(msg){const o=$stage.querySelector('.toast');o&&o.remove();const d=document.createElement('div');d.className='toast';d.textContent=msg;$stage.appendChild(d);clearTimeout(toastT);toastT=setTimeout(()=>d.remove(),2200)}
+
+/* ───────── 그림 조각 ───────── */
+const ic={
+ back:'<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg>',
+ home:'<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg>',
+ minus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></svg>',
+ plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg>',
+ chev:d=>`<svg width="30" height="44" viewBox="0 0 16 24" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d==='l'?'M11 3l-8 9 8 9':'M5 3l8 9-8 9'}"/></svg>`,
+ check:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#C4955F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+ tick:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+ cardIco:'<svg width="34" height="26" viewBox="0 0 34 26" fill="none" stroke="#333" stroke-width="2.4"><rect x="2" y="2" width="30" height="22" rx="3"/><path d="M2 9h30" stroke-width="4"/></svg>',
+ car:'<svg width="64" height="40" viewBox="0 0 64 40" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"><path d="M6 28V20l6-10c1-2 3-3 5-3h26c2 0 4 1 5 3l6 10h2c2 0 3 1 3 3v5H6z"/><path d="M14 18l4-7h26l4 7z"/><circle cx="17" cy="30" r="5" fill="#fff"/><circle cx="47" cy="30" r="5" fill="#fff"/></svg>',
+ phone:'<svg width="30" height="44" viewBox="0 0 30 44" fill="none" stroke="#222" stroke-width="3"><rect x="3" y="2" width="24" height="40" rx="4"/><path d="M11 36h8"/></svg>',
+ people:'<svg width="70" height="46" viewBox="0 0 70 46" fill="#1d2433"><circle cx="35" cy="12" r="9"/><path d="M20 44c0-10 7-17 15-17s15 7 15 17z"/><circle cx="16" cy="16" r="7"/><path d="M3 42c0-8 5-13 12-13 3 0 5 1 7 2-3 3-5 7-5 11z"/><circle cx="54" cy="16" r="7"/><path d="M67 42c0-8-5-13-12-13-3 0-5 1-7 2 3 3 5 7 5 11z"/></svg>'
+};
+const idScan=(w=260)=>`<svg class="idfig" width="${w}" height="${w*.78}" viewBox="0 0 260 203"><path d="M118 8l112 66v120L118 128z" fill="#e4e4e6" stroke="#9a9a9e" stroke-width="2"/><path d="M118 8v120" stroke="#bbb" stroke-width="2"/><g transform="translate(18 120) skewX(-30) scale(1 .6)"><rect width="150" height="96" rx="6" fill="#fff" stroke="#bdbdc0" stroke-width="2.5"/><circle cx="36" cy="38" r="14" fill="#b4b4b8"/><path d="M14 80c4-16 40-16 44 0" fill="#b4b4b8"/><path d="M74 30h60M74 46h60M74 62h50M74 78h40" stroke="#c4c4c8" stroke-width="7"/></g></svg>`;
+const cardSlot=`<svg class="cardfig" width="150" height="104" viewBox="0 0 150 104"><text x="75" y="20" text-anchor="middle" font-size="22" font-weight="800" fill="#111" font-family="inherit">CARD I 카드</text><rect x="12" y="32" width="126" height="16" rx="5" fill="#111"/><rect x="28" y="40" width="94" height="62" rx="5" fill="#3d3b40"/><rect x="28" y="40" width="94" height="62" rx="5" fill="url(#g)"/><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#5a585e"/><stop offset="1" stop-color="#2c2a2f"/></linearGradient></defs><circle cx="44" cy="82" r="7" fill="#d9d9dc" opacity=".85"/><circle cx="54" cy="82" r="7" fill="#bdbdc0" opacity=".85"/></svg>`;
+const HD=(o={})=>`<div class="hd">${o.back===false?'<div style="width:84px"></div>':`<button class="back" data-a="back" aria-label="뒤로">${ic.back}</button>`}<div class="clock" data-clock>${clock()}</div>${o.home===false?'<div style="width:84px"></div>':`<button class="home" data-a="home" aria-label="처음으로">${ic.home}</button>`}</div>`;
+const HP=()=>`<div class="hd plain"><div class="clock" data-clock>${clock()}</div></div>`;
+const FT=`<div class="ft"><span class="b19">19</span>19세 미만 이용금지<span class="tel">이용불편문의 1644-5442</span></div>`;
+const stp=(k,label,val,sub,minDis,maxDis)=>`<div class="st"><h4>${label}</h4><div class="row"><button class="pm${minDis?' dis':''}" data-a="dec" data-k="${k}" aria-label="${label} 줄이기">${ic.minus}</button><span class="v">${val}</span><button class="pm${maxDis?' dis':''}" data-a="inc" data-k="${k}" aria-label="${label} 늘리기">${ic.plus}</button></div><small>${sub}</small></div>`;
+function summary(){const t=T(),p=price();return `<div class="card sum"><div class="top"><b>${t.name}</b><small>기본 ${t.base}인 / 최대 ${t.max}인</small><em>${S.room}호</em></div><div class="g"><img src="${t.img}" alt="${t.name} 객실 사진"><div><div class="kv">입실 시간 <span>${fmtL(inDate())}</span></div><div class="kv">퇴실 시간 <span>${fmtL(outDate())}</span></div><div class="kv" style="margin-top:14px">편의시설 <span>${AMEN}</span></div></div></div></div>`}
+const amtBox=()=>`<div class="card amt">총 결제금액<b>${won(price().card)}<small> 원</small></b></div>`;
+
+/* ───────── 화면 ───────── */
+const V={};
+V.main=()=>`<div class="scr"><div class="main-top"><span class="clock" data-clock>${clock()}</span>${['한국어','ENG','日本語','中文'].map((l,i)=>`<button class="lang${i?'':' on'}" data-a="oos" data-d="언어 ${l}">${l}</button>`).join('')}</div>
+ <div class="mhead"><h1>어서 오세요</h1><p>원하시는 이용 방법을 선택해 주세요.</p><p>객실 이용 중 문의는 프론트로 연락 바랍니다.</p></div>
+ <div class="tiles"><button class="tile big t1" data-a="oos" data-d="대실">대실</button><button class="tile big t2" data-a="stay">숙박</button><button class="tile sm t3" data-a="oos" data-d="체크인">체크인</button><button class="tile sm t4" data-a="oos" data-d="체크아웃">체크아웃</button></div>
+ <button class="roomchk" data-a="oos" data-d="객실 번호 확인">${ic.cardIco}객실 번호 확인</button><div class="banner"><img src="/img/deluxe.jpg" alt="객실 이미지"></div>${FT}</div>`;
+
+V.rooms=()=>{const t=TYPES[S.tab],i=S.idx[t.id]||0;
+ return `<div class="scr grey">${HD()}<div class="ttl">숙박</div>
+ <div class="tabs">${TYPES.map((x,k)=>`<button class="tab${k===S.tab?' on':''}" data-a="tab" data-n="${k}">${x.name}</button>`).join('')}</div>
+ <div class="car-wrap"><div class="car" id="car">${t.rooms.map(r=>`<div class="card rc"><div class="top"><div><div class="no">${r}호</div><div class="cap">기본 ${t.base}인 / 최대 ${t.max}인</div></div><div class="pr"><div>카드 결제 시<b>${won(t.card)}</b><i>원</i></div><div class="c2">현금 결제 시<b>${won(t.cash)}</b><i>원</i></div></div></div>
+ <div class="tm"><div>입실 시간 <span>${fmtS(inDate())}</span></div><div>퇴실 시간 <span>${fmtS((()=>{const d=new Date();d.setDate(d.getDate()+1);d.setHours(CHECKOUT_H,0,0,0);return d})())}</span></div></div>
+ <div class="amen">편의시설 <span>${AMEN}</span></div><img class="rimg" src="${t.img}" alt="${t.name} 객실 사진">
+ <div class="r2"><button class="btn tan" data-a="direct" data-r="${r}">바로 카드결제</button><button class="btn dark" data-a="cash" data-d="바로 현금결제">바로 현금결제</button></div>
+ <button class="btn teal" data-a="opts" data-r="${r}" style="width:100%">숙박기간, 인원, 체크아웃 연장, 결제방식 선택</button></div>`).join('')}</div>
+ <button class="arr l${i===0?' hide':''}" data-a="arr" data-n="-1" aria-label="이전 객실">${ic.chev('l')}</button><button class="arr r${i>=t.rooms.length-1?' hide':''}" data-a="arr" data-n="1" aria-label="다음 객실">${ic.chev('r')}</button>
+ <div class="pg" id="pg">${i+1} / ${t.rooms.length}</div></div>${FT}</div>`};
+
+V.opts=()=>{const p=price(),t=p.t;
+ const lines=[`<h5>기본 금액</h5><div class="li"><em>카드</em>${won(t.card)}원</div><div class="li"><em>현금</em>${won(t.cash)}원</div>`];
+ if(p.xp)lines.push(`<h5>숙박인원</h5><div class="li"><em>추가 ${p.xp}인</em>${won(p.xp*PERSON_FEE)}원</div>`);
+ if(p.xn)lines.push(`<h5>숙박일수</h5><div class="li"><em>${p.xn}일 추가</em>${won(p.xn*NIGHT_FEE)}원</div>`);
+ if(S.ext)lines.push(`<h5>체크아웃 연장</h5><div class="li"><em>${S.ext}분</em>${won(p.ext)}원</div>`);
+ if(!p.xp&&!p.xn&&!S.ext)lines.push('<div class="note">얼리체크인, 숙박일수, 숙박인원, 체크아웃 연장은 카드, 현금 결제 금액 동일합니다.</div>');
+ return `<div class="scr grey">${HD()}<div class="ttl">기간 + 인원 + 결제방식 선택</div><div class="body">
+ <div class="card steppers">${stp('people','객실 이용 인원',S.people+'인',`기본인원 ${t.base}인${p.xp?` + 추가${p.xp}인`:''}`,S.people<=1,S.people>=t.max)}${stp('nights','숙박일수',S.nights+'일',`숙박일수 ${S.nights}일`,S.nights<=1,S.nights>=MAX_NIGHTS)}${stp('ext','체크아웃 연장',S.ext+'분','30분 간격 설정',S.ext<=0,S.ext>=MAX_EXT)}</div>
+ <div class="two"><div class="card lc"><div class="top"><div><div class="nm">${t.name}</div><div class="cap">기본 ${t.base}인 / 최대 ${t.max}인</div></div><div class="no">${S.room}호</div></div><img src="${t.img}" alt="${t.name} 객실 사진"><div class="kv">입실 <span>${fmtS(inDate())}</span></div><div class="kv">퇴실 <span>${fmtS(outDate())}</span></div><div class="kv" style="margin-top:14px">편의 시설 <span>${AMEN}</span></div></div>
+ <div class="card pc"><div class="lines">${lines.join('')}</div><div class="tot"><h5>총 결제금액</h5><div class="li"><em>카드</em><span><b>${won(p.card)}</b>원</span></div><div class="li"><em>현금</em><span><b>${won(p.cash)}</b>원</span></div></div></div></div>
+ <div class="three"><button class="btn tan" data-a="payCard">카드 결제하기</button><button class="btn dark" data-a="cash" data-d="현금 결제하기">현금 결제하기</button><button class="btn teal" data-a="cash" data-d="마일리지 결제하기">마일리지 결제하기</button></div></div>${FT}</div>`};
+
+const TERMS=[['숙박시설 이용 약관',['제1조 (목적) 본 약관은 숙박시설과 고객 간의 권리와 의무에 관하여 규정함을 그 목적으로 합니다.','제2조 (용어의 정의) "키오스크"란 숙박시설에 설치되어 객실 예약, 결제, 객실 키 발급 등을 고객이 직접 처리할 수 있도록 제공되는 무인 단말기를 말합니다.','제3조 (이용 시간) 숙박 상품의 입실 및 퇴실 시간은 결제 화면에 표시된 시간을 따르며, 퇴실 시간을 넘길 경우 추가 요금이 발생할 수 있습니다.','제4조 (시설 이용) 고객은 객실 내 비품을 훼손하거나 반출해서는 안 되며, 훼손 시 배상 책임이 있습니다.','제5조 (환불) 결제 완료 후 객실 키가 발급된 이후에는 환불이 제한될 수 있습니다.']],['미성년자 출입 통제에 대한 동의',['본 시설은 청소년보호법에 따라 19세 미만 청소년의 출입 및 투숙을 금지합니다.','투숙객은 모두 본인 신분증으로 성인 인증을 진행해야 하며, 타인의 신분증을 사용하거나 미성년자를 동반하여 발생하는 모든 법적 책임은 투숙객에게 있습니다.','성인 인증 과정에서 수집된 정보는 인증 목적 외로 사용되지 않으며, 관련 법령에 따른 기간 동안 보관 후 파기합니다.']]];
+V.terms=()=>`<div class="scr">${HD()}<div class="body"><h1 class="h1" style="font-size:32px">필수 약관 동의</h1><p class="p" style="margin-bottom:30px">필수 약관에 모두 동의하셔야 이용이 가능합니다.</p>
+ ${TERMS.map(([h,ps],i)=>`<div class="card terms"><div class="th"><span class="req">필수</span><b>${h}</b><button class="chk${S.terms[i]?' on':''}" data-a="term" data-n="${i}"><i>${S.terms[i]?ic.tick:''}</i>동의함</button></div><div class="tbody">${ps.map(x=>`<p>${x}</p>`).join('')}</div></div>`).join('')}
+ <div style="flex:1"></div><div class="r2" style="margin-bottom:30px"><button class="btn light" data-a="disagree">동의하지 않습니다</button><button class="btn tan" data-a="agree">모두 동의합니다</button></div></div>${FT}</div>`;
+
+V.guests=()=>`<div class="scr">${HD()}<div class="body" style="align-items:center"><h1 class="h1" style="margin-top:70px">투숙 인원 수를 설정해 주세요</h1><p class="p">최대 ${T().max}명까지 선택 가능합니다</p>
+ <div style="margin-top:170px;font-size:30px">성인</div><div class="cnt"><button class="pm${S.guests<=1?' dis':''}" data-a="gdec" aria-label="인원 줄이기">${ic.minus}</button><span class="v">${S.guests}</span><button class="pm${S.guests>=T().max?' dis':''}" data-a="ginc" aria-label="인원 늘리기">${ic.plus}</button></div>
+ <p class="p" style="color:#222;margin-top:120px;font-size:19px">투숙객 중 1명이라도 성인 인증을 하지 않아 발생하는<br>모든 책임은 투숙객에게 있습니다.</p><button class="btn tan" data-a="guestsNext" style="width:300px;margin-top:190px">동의 후 다음</button></div>${FT}</div>`;
+
+V.idPrep=()=>`<div class="scr">${HP()}<div class="body" style="align-items:center;padding-top:40px">${S.adultDone===0?ic.people:'<div class="badge19">19</div>'}<h1 class="h1" style="margin-top:${S.adultDone===0?24:0}px">신분증을 준비해 주세요</h1><p class="p" style="color:#222;font-size:21px">투숙 인원 <b>${S.guests}</b>명 중 <b>${S.adultDone+1}</b>명 진행 중</p>
+ <p class="p" style="font-size:17px">투숙객 모두 <b style="color:#222">본인 신분증</b>으로 성인 인증을 진행하여야 합니다.<br>이를 어길 시 모든 책임은 투숙객에게 있습니다.</p><div style="margin:90px 0 110px">${idScan(300)}</div><button class="btn tan" data-a="toScan" style="width:240px">다음</button></div>${FT}</div>`;
+
+V.idScan=()=>`<div class="scr">${HP()}<div class="body" style="align-items:center;padding-top:40px"><div class="badge19">19</div><h1 class="h1">성인 인증 필요</h1><p class="p" style="color:#333">아래 그림과 같이 기기 하단의 신분증 스캐너에<br>신분증 정면이 위를 향하도록 신분증을 넣어주세요.</p>
+ <div class="scanrow">${idScan(250)}<div style="width:1.5px;height:200px;background:#ddd"></div><div class="scanbox"><div class="spin"></div></div></div>
+ <div class="r2" style="width:520px;margin-top:0"><button class="btn dark" data-a="scanCancel">취소</button><button class="btn tan" data-a="staff">직원 승인 요청</button></div>
+ <div style="margin-top:56px"><span class="ut">UT 안내 · 신분증을 인식하는 중이에요. 잠시 기다려 주세요</span></div></div>${FT}</div>`;
+
+V.idOk=()=>{const pct=Math.round(S.adultDone/S.guests*100);return `<div class="scr">${HP()}<div class="body" style="align-items:center;padding-top:70px"><div class="okc">${ic.check}</div><h1 class="h1" style="font-size:42px;font-weight:600">투숙객의<br>성인 인증이 성공했습니다.</h1><p class="p" style="color:#222;font-size:21px;margin-top:30px">투숙 인원 ${S.guests}명 중 <b>${S.adultDone}</b>명 성공</p>
+ <div style="width:540px;margin-top:210px"><div style="display:flex;justify-content:space-between;font-size:21px;margin-bottom:12px"><span>${pct<100?'진행 중':'완료'}</span><span><b style="color:var(--tan);font-weight:500">${pct}</b>/ 100(%)</span></div><div class="bar"><i style="width:${pct}%"></i></div></div>
+ <button class="btn tan" data-a="idNext" style="width:310px;margin-top:150px">다음</button></div>${FT}</div>`};
+
+const pad4=v=>[0,1,2,3].map(i=>`<span>${v[i]||''}</span>`).join('');
+const KP=`<div class="kp">${[7,8,9,4,5,6,1,2,3].map(n=>`<button data-a="key" data-n="${n}">${n}</button>`).join('')}<button class="s" data-a="key" data-n="C">모두 정정</button><button data-a="key" data-n="0">0</button><button class="s" data-a="key" data-n="B">←<br>지우기</button></div>`;
+const dots=on=>`<div class="dots"><div class="d${on===0?' on':''}"><i></i>차량번호 수집</div><div class="ln"></div><div class="d${on===1?' on':''}"><i></i>연락처 수집</div></div>`;
+V.car=()=>`<div class="scr">${HP()}<div class="body" style="padding:30px 60px 0">${dots(0)}<div style="text-align:center">${ic.car}<h1 class="h1" style="margin-top:14px">주차 하셨나요?</h1><p class="p" style="margin-top:6px;color:#999;font-size:22px">차량번호 입력</p></div>
+ <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-top:60px"><div style="padding-top:40px"><div class="slots">${pad4(S.car)}</div><div style="font-size:22px;font-weight:600;margin-bottom:22px">차량번호 4자리를 입력해주세요.</div><div class="hint">우측에 차량번호 4자리를 입력하고<br>다음 버튼을 눌러주세요.<br><br>주차하지 않으셨다면, 주차 안 함 버튼을 눌러주세요.</div></div>${KP}</div>
+ <div class="r2" style="margin-top:70px"><button class="btn grey" data-a="carSkip">주차 안 함</button><button class="btn${S.car.length===4?' tan':' off'}" data-a="carNext">다음</button></div></div>${FT}</div>`;
+
+const fmtPh=v=>{const g=o=>[0,1,2,3].map(i=>v[o+i]||'<span class="ph">_</span>').join('');return `010 - ${g(0)} - ${g(4)}`};
+V.phone=()=>`<div class="scr">${HP()}<div class="body" style="padding:30px 60px 0">${dots(1)}<div style="text-align:center">${ic.phone}<h1 class="h1" style="margin-top:14px">연락처 입력</h1><p class="p" style="margin-top:6px;color:#999;font-size:22px">퇴실 안내 및 분실물 연락용</p></div>
+ <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-top:60px"><div style="padding-top:40px"><div class="phone">${fmtPh(S.phone)}</div><div class="hint">우측에 휴대전화번호를 입력하고<br>다음 버튼을 눌러 주세요.<br><br>입력을 원하지 않으시면<br>입력 안 함 버튼을 눌러 주세요.</div></div>${KP}</div>
+ <div class="r2" style="margin-top:70px"><button class="btn grey" data-a="phSkip">입력 안 함</button><button class="btn${S.phone.length===8?' tan':' off'}" data-a="phNext">다음</button></div></div>${FT}</div>`;
+
+V.cardPay=()=>`<div class="scr">${HP()}<div class="body" style="padding:40px 70px 0"><h1 class="h1" style="font-weight:500">카드 결제를 <b style="font-weight:800;font-size:40px">진행중</b> 입니다</h1><p class="p">다음 그림과 같이 카드를 삽입한 뒤 기다려 주십시오</p>
+ <button data-a="insert" style="margin:50px auto 0;display:block">${cardSlot}</button><div style="text-align:center;margin:20px 0 56px"><span class="ut">UT 안내 · 카드를 꽂는 대신 위 카드 그림을 눌러 주세요</span></div>
+ ${amtBox()}<button class="van" data-a="vanCancel">카드를 입력해 주세요[취소 시 클릭]</button>${summary()}</div>${FT}</div>`;
+
+V.cardFail=()=>`<div class="scr">${HP()}<div class="body" style="padding:40px 70px 0"><h1 class="h1" style="font-weight:500">카드 결제에 <b style="font-weight:800;font-size:40px">실패</b> 했습니다</h1><p class="p">결제 중에 강제 취소되었습니다. 카드 제거 후 재시도해주세요.</p>
+ <div style="position:relative;width:170px;height:150px;margin:40px auto 30px">${cardSlot}<svg width="170" height="150" viewBox="0 0 170 150" style="position:absolute;left:-10px;top:-14px"><circle cx="85" cy="75" r="62" fill="none" stroke="#d33" stroke-width="12"/><path d="M42 118L128 32" stroke="#d33" stroke-width="12"/></svg></div>
+ <div class="r2" style="margin-bottom:30px"><button class="btn dark" data-a="failCancel">결제 취소하기</button><button class="btn tan" data-a="retry">재시도</button></div>${amtBox()}<div style="height:24px"></div>${summary()}</div>${FT}</div>`;
+
+V.cardDone=()=>`<div class="scr">${HP()}<div class="body" style="padding:40px 70px 0"><h1 class="h1" style="font-weight:500">카드 결제를 <b style="font-weight:800;font-size:40px">완료</b> 했습니다</h1><p class="p">다음과 같이 카드를 제거하시고, 다음 버튼을 눌러주세요.</p>
+ <div style="margin:44px 0 40px">${cardSlot}</div><button class="btn tan" data-a="doneNext" style="width:340px;margin:0 auto 40px">다음</button>${amtBox()}<div style="height:24px"></div>${summary()}</div>${FT}</div>`;
+
+V.keyLoad=()=>`<div class="scr">${HP()}<div class="body" style="padding:150px 70px 0"><h1 class="h1" style="font-weight:600">결제가 완료되었습니다.</h1><p class="p" style="color:#333;font-size:21px">객실 키를 발급하는 중입니다</p><div class="bar" style="margin:40px 50px 60px;background:#ead9c3"><i id="kbar" style="width:${S.keyPct}%"></i></div>${summary()}</div>${FT}</div>`;
+
+V.keyDone=()=>`<div class="scr">${HP()}<div class="body" style="padding:70px 70px 0;align-items:stretch"><div class="okc" style="width:84px;height:84px;margin-bottom:26px">${ic.check}</div><div class="big502">${S.room}</div><h1 class="h1" style="font-weight:600">객실 키가 발급 완료되었습니다.</h1><p class="p">이용해 주셔서 감사합니다.</p>
+ <button class="btn light" data-a="receipt" style="width:300px;margin:34px auto 40px">영수증 발행하기</button>${summary()}<div class="cd" style="margin-top:70px"><b id="cd">${S.cd}</b>초 뒤에 첫 화면으로 돌아갑니다.</div></div>${FT}</div>`;
+
+/* ───────── 모달 ───────── */
+const MD={
+ stay:{h:'안내',p:'숙박 상품은 오늘 입실 후<br>다음 날 오전 10시까지 이용하실 수 있습니다.<br>객실 내 흡연은 금지되어 있습니다.',b:[['이전으로','light','mClose'],['확인','tan','stayOk']]},
+ oos:{h:'안내',p:'이번 테스트에서는<br>사용할 수 없는 메뉴입니다.',b:[['확인','tan','mClose']]},
+ cash:{h:'결제 수단 안내',p:'현재 이 기기에서는<br>카드 결제만 이용하실 수 있습니다.',b:[['확인','tan','mClose']]},
+ nights:{h:'숙박일수 제한 안내',p:'업장의 숙박 일수 제한으로<br>숙박 연장이 불가능합니다.<br>자세한 사항은 프론트에서 문의 바랍니다.',b:[['확인','tan','mClose']]},
+ ext:{h:'체크아웃 제한 시간 안내',p:'업장의 객실 판매 시간이 마감되어<br>체크아웃 연장이 불가능합니다.<br>자세한 사항은 프론트에서 문의 바랍니다.',b:[['확인','tan','mClose']]},
+ terms:{h:'약관 동의 중단',p:'약관 동의는 필수입니다.<br>동의하지 않으면 다음 단계 진행이 불가합니다.',b:[['돌아가기','dark','mClose'],['처음 화면으로','tan','home']]},
+ staff:{h:'직원 승인 요청',p:'프론트 직원에게 승인을 요청했습니다.<br>잠시만 기다려 주세요.',b:[['확인','tan','mClose']]}
+};
+function modalHTML(){const m=MD[S.modal];if(!m)return '';return `<div class="dim"><div class="modal"><h3>${m.h}</h3><p>${m.p}</p><div class="bt" style="grid-template-columns:repeat(${m.b.length},1fr)">${m.b.map(([t,c,a])=>`<button class="btn ${c}" data-a="${a}">${t}</button>`).join('')}</div></div></div>`}
+const signHTML=()=>`<div class="dim"><div class="sign"><div class="sh"><span>서명을 입력하세요</span><span style="color:#555;font-size:16px">결제금액 ${won(price().card)}원</span></div><canvas id="sig" width="1132" height="600"></canvas><div class="sb"><button class="sbtn" data-a="sigClear">다시 쓰기</button><button class="btn ${S.signed?'tan':'off'}" data-a="sigOk" style="height:50px;font-size:18px">확인</button></div></div></div>`;
+
+/* ───────── 렌더 ───────── */
+function render(){
+ $app.innerHTML=(V[S.scr]||V.main)()+(S.modal?modalHTML():'')+(S.signOpen?signHTML():'');
+ after();
+}
+function after(){
+ const car=document.getElementById('car');
+ if(car){const t=TYPES[S.tab],i=S.idx[t.id]||0;car.scrollLeft=i*714;
+  car.addEventListener('scroll',()=>{if(!car.isConnected)return;const n=Math.round(car.scrollLeft/714);if(n!==(S.idx[t.id]||0)){S.idx[t.id]=n;const pg=document.getElementById('pg');pg.textContent=`${n+1} / ${t.rooms.length}`;
+   $stage.querySelector('.arr.l').classList.toggle('hide',n===0);$stage.querySelector('.arr.r').classList.toggle('hide',n>=t.rooms.length-1);log('swipe',t.rooms[n])}},{passive:true})}
+ if(S.scr==='idScan'&&!S.modal)timers.push(setTimeout(()=>{S.adultDone++;go('idOk')},2600));
+ if(S.scr==='keyLoad'){timers.push(setInterval(()=>{S.keyPct=Math.min(100,S.keyPct+5);const b=document.getElementById('kbar');if(b)b.style.width=S.keyPct+'%';if(S.keyPct>=100){clearT();go('keyDone')}},110))}
+ if(S.scr==='keyDone'&&!timers.length){timers.push(setInterval(()=>{S.cd--;const c=document.getElementById('cd');if(c)c.textContent=S.cd;if(S.cd<=0){clearT();fresh();stack=[];render()}},1000))}
+ if(S.signOpen)initSig();
+}
+function initSig(){const c=document.getElementById('sig'),x=c.getContext('2d');x.lineWidth=6;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#111';let d=false;
+ const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)/r.width*c.width,(e.clientY-r.top)/r.height*c.height]};
+ c.addEventListener('pointerdown',e=>{d=true;c.setPointerCapture(e.pointerId);const[a,b]=pt(e);x.beginPath();x.moveTo(a,b)});
+ c.addEventListener('pointermove',e=>{if(!d)return;const[a,b]=pt(e);x.lineTo(a,b);x.stroke()});
+ c.addEventListener('pointerup',()=>{d=false;if(!S.signed){S.signed=true;const ok=$stage.querySelector('[data-a=sigOk]');ok.className='btn tan'}})}
+
+/* ───────── 동작 ───────── */
+const A={
+ back, home,
+ oos:e=>{log('oos',e.dataset.d);modal('oos')},
+ stay:()=>{log('tap','숙박');modal('stay')},
+ mClose:()=>{S.modal=null;render()},
+ stayOk:()=>{S.tab=0;S.idx={};go('rooms')},
+ tab:e=>{S.tab=+e.dataset.n;log('tab',TYPES[S.tab].name);render()},
+ arr:e=>{const t=TYPES[S.tab],n=Math.max(0,Math.min(t.rooms.length-1,(S.idx[t.id]||0)+(+e.dataset.n)));document.getElementById('car').scrollTo({left:n*714,behavior:'smooth'})},
+ direct:e=>{const t=TYPES[S.tab];Object.assign(S,{type:t.id,room:e.dataset.r,people:2,nights:1,ext:0,path:'direct',guests:2,terms:[false,false]});log('direct',`${t.name} ${S.room}`);go('terms')},
+ opts:e=>{const t=TYPES[S.tab];Object.assign(S,{type:t.id,room:e.dataset.r,people:Math.min(2,t.max),nights:1,ext:0});log('opts',`${t.name} ${S.room}`);go('opts')},
+ cash:e=>{log('oos',e.dataset.d);modal('cash')},
+ inc:e=>{const k=e.dataset.k,t=T();
+  if(k==='people'){if(S.people<t.max)S.people++;else{log('limit','인원 최대');return}}
+  if(k==='nights'){if(S.nights<MAX_NIGHTS)S.nights++;else{log('limit','숙박일수');modal('nights');return}}
+  if(k==='ext'){if(S.ext<MAX_EXT)S.ext+=30;else{log('limit','체크아웃 연장');modal('ext');return}}
+  log('set',`${k}+ → ${S[k]}`);render()},
+ dec:e=>{const k=e.dataset.k;if(k==='people'&&S.people>1)S.people--;if(k==='nights'&&S.nights>1)S.nights--;if(k==='ext'&&S.ext>0)S.ext-=30;log('set',`${k}- → ${S[k]}`);render()},
+ payCard:()=>{S.path='options';S.guests=S.people;S.terms=[false,false];log('payCard',`${S.people}인 ${S.nights}일 ${S.ext}분`);go('terms')},
+ term:e=>{const i=+e.dataset.n;S.terms[i]=!S.terms[i];render()},
+ disagree:()=>{log('disagree');modal('terms')},
+ agree:()=>{S.terms=[true,true];S.guests=Math.min(S.guests,T().max);go('guests')},
+ gdec:()=>{if(S.guests>1)S.guests--;render()},
+ ginc:()=>{if(S.guests<T().max)S.guests++;render()},
+ guestsNext:()=>{S.adultDone=0;log('guests',S.guests);go('idPrep')},
+ toScan:()=>go('idScan'),
+ scanCancel:()=>{clearT();log('scanCancel');S.scr='idPrep';render()},
+ staff:()=>{clearT();log('staff');modal('staff')},
+ idNext:()=>S.adultDone<S.guests?go('idPrep'):go('car'),
+ key:e=>{const n=e.dataset.n,f=S.scr==='car'?'car':'phone',max=f==='car'?4:8;if(n==='C')S[f]='';else if(n==='B')S[f]=S[f].slice(0,-1);else if(S[f].length<max)S[f]+=n;render()},
+ carSkip:()=>{S.car='';go('phone')}, carNext:()=>go('phone'),
+ phSkip:()=>{S.phone='';enterPay()}, phNext:()=>enterPay(),
+ insert:()=>{log('insert');if(price().card>SIGN_OVER){S.signed=false;S.signOpen=true;render()}else go('cardDone')},
+ sigClear:()=>{S.signed=false;render()},
+ sigOk:()=>{log('signed');go('cardDone')},
+ vanCancel:()=>{log('vanCancel');go('cardFail')},
+ failCancel:()=>{log('failCancel');home()},
+ retry:()=>go('cardPay'),
+ doneNext:()=>{S.keyPct=0;S.cd=RETURN_SEC;go('keyLoad')},
+ receipt:()=>{log('receipt');toast('영수증이 출력되었습니다')}
+};
+function enterPay(){go('cardPay');if(sess&&sess.task===2)goal()}
+
+$stage.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const f=A[b.dataset.a];if(f)f(b)});
+
+/* 시계 1초 길게 누르기 → 첫 화면으로 초기화 (진행자용 숨은 기능) */
+let lp;$stage.addEventListener('pointerdown',e=>{if(!e.target.closest('[data-clock]'))return;lp=setTimeout(()=>{clearT();fresh();stack=[];render()},1000)});
+['pointerup','pointercancel','pointerleave'].forEach(t=>$stage.addEventListener(t,()=>clearTimeout(lp)));
+setInterval(()=>document.querySelectorAll('[data-clock]').forEach(c=>c.textContent=clock()),5000);
+
+/* 화면 맞춤 */
+function fit(){const s=Math.min(innerWidth/834,innerHeight/1194);$stage.style.transform=`translate(-50%,-50%) scale(${s})`}
+addEventListener('resize',fit);fit();
+render();
+}
+</script>
+</body>
+</html>
