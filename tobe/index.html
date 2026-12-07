@@ -8,179 +8,175 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* VOICE: 새 UX 로파이 와이어프레임에 벤디트 현행 키오스크 색만 입힌 UT용 화면
-   IDEA: 1080px 키오스크 와이어프레임 수치를 그대로 쓰고, 높이만 아이패드 비율(1080×1546)로 줄인 무대를 834×1194에 맞춰 축소
+   IDEA: 와이어프레임 프레임(1080×1920)을 좌표 그대로 옮기고, 화면 전체를 아이패드에 맞춰 축소
    PICTURE: 실제 객실 사진, 단계 표시, 큰 선택 카드
-   COLOUR and TYPE: 컬러 가이드(탄 #C4955F·차콜·틸, 중립 회색) / Pretendard, 와이어프레임 글자 크기 그대로
-   LAYOUT: 헤더(모텔명·단계) / 제목 / 본문 / 행동 버튼 / 하단 내비 */
-:root{color-scheme:light;--tan:#C4955F;--tan-p:#A97B48;--tan-tint:#F2E6D6;--tan-wash:#FBF6EF;--charcoal:#2A2B2D;--teal:#6B9E9B;--bg:#F1F1F3;--s2:#F6F6F7;--ink:#1D1D1F;--t2:#555;--t3:#888;--t4:#A8A8AD;--line:#DDD;--border:#CFCFD3;--red:#E03A3A;--sh:0 4px 18px rgba(0,0,0,.08);--shb:0 3px 8px rgba(0,0,0,.12)}
+   COLOUR and TYPE: 컬러 가이드(탄 #C4955F·차콜·틸, 중립 회색) / Pretendard, 와이어프레임 수치 그대로
+   LAYOUT: 모든 블록을 Figma x·y·크기에 그대로 배치 (단위 = 와이어프레임 px) */
+:root{color-scheme:light;--tan:#C4955F;--tan-tint:#F2E6D6;--tan-wash:#FBF6EF;--charcoal:#2A2B2D;--teal:#6B9E9B;--bg:#F1F1F3;--ink:#1D1D1F;--t2:#555;--t3:#888;--t4:#A8A8AD;--line:#DDD;--border:#CFCFD3;--card-b:#E3E3E6;--sh:0 4px 18px rgba(0,0,0,.08);--shb:0 3px 8px rgba(0,0,0,.12)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:#16171a;overflow:hidden}
+html,body{margin:0;height:100%;background:#fff;overflow:hidden}
 body{font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none;touch-action:manipulation}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-#stage{position:absolute;left:50%;top:50%;width:1080px;height:1546px;transform-origin:center center;background:#fff;overflow:hidden;border-radius:8px}
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;transform-origin:center center;background:#fff;overflow:hidden}
+#stage .a{position:absolute}
 </style>
 </head>
 <body>
 <div id="stage">
 <style>
-/* 공통: 헤더 · 제목 · 행동 버튼 · 하단 내비 */
-.scr{position:absolute;inset:0;display:flex;flex-direction:column;background:#fff}
-.hd{flex:none;padding:0 80px}
-.hd .r1{display:flex;justify-content:space-between;padding:30px 0;font-size:34px;font-weight:700;line-height:1.5;letter-spacing:-.78px;opacity:.9}
-.steps{display:flex;justify-content:space-between;height:112px;margin-top:-10px}
-.stp{width:65px;display:flex;flex-direction:column;align-items:center;gap:12px;font-size:32px;font-weight:500;line-height:1.5;color:var(--t2);letter-spacing:-.74px;white-space:nowrap}
+/* 공통: 헤더 · 제목 · 버튼 · 하단 내비 */
+.hd{left:80px;top:0;width:920px}
+.hd .r1{display:flex;justify-content:space-between;padding:30px 0;font-size:34px;font-weight:700;line-height:1.5;letter-spacing:-.78px;color:#1e1e1e}
+.hd .r1>*{opacity:.9}
+.steps{display:flex;justify-content:space-between;margin-top:10px}
+.stp{width:65px;display:flex;flex-direction:column;align-items:center;gap:12px;font-size:32px;font-weight:500;line-height:1.5;letter-spacing:-.74px;color:var(--t2);white-space:nowrap}
 .stp i{display:block;width:52px;height:52px;border-radius:50%;background:#DCDCDF}
-.stp.on{color:var(--tan);font-weight:700}.stp.on i{background:#fff;border:6px solid var(--tan);box-shadow:0 0 0 6px var(--tan-tint)}
-.tt{flex:none;padding:26px 60px 0}
-.tt h1{margin:0;font-size:64px;font-weight:700;line-height:1.5;letter-spacing:-1px}
-.tt .sub{margin:4px 0 0;font-size:42px;font-weight:500;line-height:1.6;color:var(--t2)}
-.tt .sub b{color:var(--ink)}
-.mid{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 60px;position:relative}
-.act{flex:none;display:flex;gap:58px;justify-content:center;padding:0 60px;position:relative}
-.lnk{flex:none;height:64px;display:flex;align-items:flex-end;justify-content:center}
-.lnk button{font-size:28px;color:var(--t3);text-decoration:underline;text-underline-offset:6px}
+.stp.on{color:var(--tan);font-weight:700}.stp.on i{background:#fff;border:5px solid var(--tan)}
+.h1{left:60px;top:300px;margin:0;font-size:64px;font-weight:700;line-height:1.5;white-space:nowrap}
+.sub{left:60px;top:400px;margin:0;font-size:42px;font-weight:500;line-height:1.6;color:var(--t2);white-space:nowrap}
+.sub b{color:var(--ink)}
 .btn{width:451px;height:140px;border-radius:16px;font-size:36px;font-weight:700;line-height:1.5;display:grid;place-items:center;padding:10px}
 .btn.p{background:var(--tan);color:#fff;box-shadow:var(--shb)}
-.btn.s{background:#fff;border:3px solid var(--border);color:var(--t2)}
+.btn.s{background:#fff;border:3px solid var(--border);color:#757575}
 .btn.off{background:#E8E8EA;color:#C3C3C6;pointer-events:none;box-shadow:none}
 .btn:active{filter:brightness(.92)}
-.ft{flex:none;display:flex;justify-content:space-between;padding:0 60px;margin:60px 0 50px}
+.row2{left:60px;top:1400px;display:flex;gap:58px}
+.lnk{left:0;width:1080px;text-align:center}
+.lnk button{font-size:28px;font-weight:500;line-height:1.5;color:#a7a7a7;text-decoration:underline;text-underline-offset:5px}
+.ft{left:60px;top:1742px;display:flex;gap:155px}
 .fb{width:198px;height:118px;border:3px solid var(--border);border-radius:30px;background:#fff;font-size:32px;font-weight:500;line-height:1.38}
 .fb.call{width:254px;border:0;border-radius:100px;background:var(--bg)}
 .fb.dis{opacity:.35;pointer-events:none}
-.card{background:#fff;border-radius:16px;box-shadow:var(--sh)}
-.tip{position:absolute;left:50%;bottom:calc(100% + 16px);transform:translateX(-50%);background:var(--tan-tint);color:var(--ink);font-size:32px;font-weight:500;padding:10px 24px;border-radius:10px;white-space:nowrap}
-.tip::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:12px solid transparent;border-top-color:var(--tan-tint)}
-.ut{display:inline-flex;align-items:center;border:3px dashed #b9a07f;color:#8a6c49;background:var(--tan-wash);border-radius:999px;padding:12px 26px;font-size:28px;font-weight:600}
+.card{background:#fff;border:1.5px solid var(--card-b);border-radius:16px;box-shadow:var(--sh)}
+.tip{display:flex;flex-direction:column;align-items:center}
+.tip span{height:68px;display:flex;align-items:center;padding:0 20px;border-radius:10px;background:var(--tan-tint);font-size:30px;font-weight:500;line-height:1.6;white-space:nowrap}
+.tip i{width:0;height:0;border:15px solid transparent;border-top-color:var(--tan-tint);border-bottom:0}
+.ph-box{display:grid;place-items:center;overflow:hidden;border-radius:16px}
+.ut{display:inline-flex;align-items:center;border:3px dashed #b9a07f;color:#8a6c49;background:var(--tan-wash);border-radius:999px;padding:12px 26px;font-size:28px;font-weight:600;white-space:nowrap}
 .toast{position:absolute;left:50%;bottom:260px;transform:translateX(-50%);background:rgba(30,30,32,.9);color:#fff;font-size:32px;padding:22px 40px;border-radius:999px;z-index:60;white-space:nowrap}
 </style>
 
 <div id="app"></div>
 
 <style>
-/* 홈 · 선택 카드 · 옵션 */
-.choices{display:flex;gap:56px;width:960px}
-.ch{flex:1;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;border:3px solid var(--border);background:#fff}
-.ch b{font-size:66px;font-weight:700;line-height:1.5}
-.ch span{font-size:32px;font-weight:500;color:var(--t3)}
+/* 홈 · 유형 · 옵션 */
+.ch{width:452px;border-radius:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;border:3px solid var(--border);background:#fff;line-height:1.38;white-space:nowrap}
+.ch b{font-size:72px;font-weight:600}
+.ch span{font-size:36px;font-weight:500;color:#797979}
 .ch.rec{background:var(--tan);border-color:var(--tan);color:#fff;box-shadow:var(--sh)}
-.ch.rec span{color:#fff;opacity:.92}
+.ch.rec span{color:#fff;opacity:.9}
 .ch:active{filter:brightness(.95)}
-.cobar{width:960px;height:140px;border-radius:16px;background:var(--bg);font-size:36px;font-weight:700;margin-top:30px}
-.orow{width:956px;height:200px;display:flex;align-items:center;justify-content:space-between;padding:0 37px;margin-bottom:56px}
-.orow>b{font-size:48px;font-weight:700}
-.stepper{display:flex;align-items:center;gap:22px}
-.stepper .v{min-width:150px;text-align:center;font-size:64px;font-weight:700;line-height:1.5;white-space:nowrap}
-.stepper .v small{font-size:40px;font-weight:600;margin-left:6px}
-.pm{width:60px;height:60px;border-radius:50%;border:3px solid var(--border);display:grid;place-items:center;background:#fff}
-.pm svg{width:28px;height:28px}
-.pm.dis{color:#D0D0D3;pointer-events:none}
+.cobar{left:60px;top:1240px;width:960px;height:140px;border-radius:16px;background:var(--bg);font-size:36px;font-weight:700;line-height:1.5}
+.orow{display:flex;align-items:center;justify-content:space-between;padding:0 37px;height:220px}
+.orow>b{font-size:48px;font-weight:700;line-height:1.5}
+.stepper{display:flex;align-items:center;justify-content:space-between;width:246px}
+.stepper.big{width:450px}
+.stepper .v{flex:1;text-align:center;font-size:64px;font-weight:700;line-height:1.5;white-space:nowrap}
+.stepper .v small{font-size:40px;font-weight:700;margin-left:8px}
+.pm{position:relative;width:52px;height:52px;border-radius:50%;border:1px solid #D7D7D7;padding:6px;display:grid;place-items:center;background:#fff;flex:none}
+.pm::after{content:"";position:absolute;inset:-22px}
+.pm svg{width:28px;height:28px;color:var(--ink)}
+.pm.dis{pointer-events:none}.pm.dis svg{color:#D0D0D3}
 </style>
 
 <style>
 /* 객실: 방 종류 · 호실 · 확인 카드 · 배정 */
-.tlist{width:963px;max-height:100%;overflow-y:auto;-webkit-mask-image:linear-gradient(#000 calc(100% - 90px),transparent);mask-image:linear-gradient(#000 calc(100% - 90px),transparent);padding-bottom:70px!important;display:flex;flex-direction:column;gap:20px;padding:4px 4px 8px;scrollbar-width:none}
+.tlist{left:57px;top:460px;width:963px;height:840px;overflow-y:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
 .tlist::-webkit-scrollbar{display:none}
-.ti{display:flex;gap:30px;padding:20px;border-radius:16px;background:#fff;border:3px solid var(--line);text-align:left;flex:none}
-.ti.on{border-color:var(--tan);background:var(--tan-wash);box-shadow:var(--sh)}
+.tlist .pad{height:200px}
+.ti{position:relative;display:block;width:963px;height:320px;margin-bottom:20px;border-radius:16px;background:#fff;border:1.5px solid var(--card-b);text-align:left}
+.ti.on{border:4px solid var(--tan);background:var(--tan-wash);box-shadow:var(--sh)}
 .ti.dis{opacity:.4;pointer-events:none}
-.ti .ph{position:relative;width:320px;height:200px;flex:none;border-radius:12px;overflow:hidden}
-.ti .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ti .im{position:absolute;left:25px;top:25px;width:380px;height:240px;border-radius:12px;overflow:hidden}
+.ti .im img{width:100%;height:100%;object-fit:cover;display:block}
 .ti .ck{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;border:4px solid rgba(255,255,255,.9);background:rgba(0,0,0,.15);display:grid;place-items:center}
 .ti.on .ck{background:var(--tan);border-color:#fff}
-.ti .info{flex:1;padding-top:4px}
-.ti .info h3{margin:0 0 6px;font-size:40px;font-weight:700;line-height:1.4}
-.kv3{display:grid;grid-template-columns:150px 1fr;row-gap:2px;font-size:32px;line-height:1.5;white-space:nowrap}
-.kv3 dt{font-weight:700}.kv3 dd{margin:0;font-weight:500}
-.kv3 .pr{color:var(--tan);font-weight:700}
-.badge{display:inline-block;font-size:26px;font-weight:700;color:var(--t2);background:var(--bg);border-radius:8px;padding:2px 12px;margin-left:12px;vertical-align:middle}
-.grid{display:grid;grid-template-columns:repeat(4,210px);gap:40px;width:960px;align-self:flex-start;align-content:start}
-.rb{height:100px;border-radius:14px;border:3px solid var(--border);background:#fff;font-size:40px;font-weight:500}
+.ti .nm{position:absolute;left:441px;top:25px;font-size:36px;font-weight:700;line-height:1.6;white-space:nowrap}
+.ti dl{position:absolute;left:441px;top:100px;margin:0;display:grid;grid-template-columns:150px auto;row-gap:12px;font-size:36px;line-height:1.6;white-space:nowrap}
+.ti dt{font-weight:700}.ti dd{margin:0;font-weight:500}.ti dd.pr{color:var(--tan);font-weight:700}
+.badge{font-size:26px;font-weight:700;color:var(--t2);background:var(--bg);border-radius:8px;padding:2px 12px;margin-left:12px;vertical-align:middle}
+.rb{width:210px;height:100px;border-radius:14px;border:3px solid var(--border);background:#fff;font-size:40px;font-weight:500}
 .rb.on{background:var(--tan);border-color:var(--tan);color:#fff;font-weight:700;box-shadow:var(--shb)}
-.flr{grid-column:1/-1;font-size:30px;font-weight:600;color:var(--t3);margin-bottom:-24px}
-.rc{width:760px;padding:24px}
-.rc img{width:100%;height:330px;object-fit:cover;border-radius:16px;display:block}
-.rc .in{padding:30px 24px 6px}
-.rc .nm{display:flex;justify-content:space-between;font-size:48px;font-weight:700;line-height:1.5;margin-bottom:28px}
+.rc{padding:24px;display:flex;flex-direction:column;gap:24px}
+.rc img{width:100%;border-radius:16px;object-fit:cover;display:block;flex:none}
+.rc .in{padding:0 24px;display:flex;flex-direction:column;gap:40px}
+.rc .nm{display:flex;justify-content:space-between;font-size:48px;font-weight:700;line-height:1.5}
 .rc .nm em{font-style:normal;color:var(--tan)}
-.kv{display:flex;justify-content:space-between;font-size:36px;line-height:1.55;margin-top:10px}
-.kv b{font-weight:700}.kv span{font-weight:500}
-.kv .pr{color:var(--tan);font-weight:700}
-.tot{width:760px;display:flex;justify-content:space-between;align-items:center;padding:40px 37px;margin-top:20px;font-size:48px;font-weight:700}
+.rc .rows{display:flex;flex-direction:column;gap:16px}
+.kv{display:flex;justify-content:space-between;font-size:36px;line-height:1.5;white-space:nowrap}
+.kv b{font-weight:700}.kv span{font-weight:500}.kv .pr{color:var(--tan);font-weight:700}
+.tot{display:flex;justify-content:space-between;align-items:center;padding:0 37px;font-size:44px;font-weight:700;line-height:1.6}
 .tot em{font-style:normal;color:var(--tan)}
-.shuffle{display:flex;gap:24px}
-.shuffle .s{width:280px;height:340px;border-radius:16px;overflow:hidden;border:5px solid transparent;opacity:.45;transition:all .25s}
-.shuffle .s img{width:100%;height:100%;object-fit:cover;display:block}
-.shuffle .s.on{border-color:var(--tan);opacity:1;transform:translateY(-14px);box-shadow:var(--sh)}
+.shuf{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .2s}
 </style>
 
 <style>
 /* 인증 · 결제 · 주차 · 종료 */
-.terms{width:760px;padding:25px;margin-bottom:24px}
-.terms .th{display:flex;align-items:center;gap:12px;padding-bottom:18px;border-bottom:2px solid var(--line)}
-.req{background:var(--tan);color:#fff;font-size:30px;font-weight:700;border-radius:999px;padding:4px 22px;flex:none}
-.terms .th b{flex:1;font-size:38px;font-weight:700;line-height:1.4}
-.chk{display:flex;align-items:center;gap:12px;font-size:34px;font-weight:500;color:var(--t2);flex:none}
-.chk i{width:44px;height:44px;border-radius:8px;border:3px solid #AAA;display:grid;place-items:center}
+.tbox{padding:24px;display:flex;flex-direction:column;gap:24px;overflow:hidden}
+.tbox .th{display:flex;align-items:center;justify-content:space-between}
+.tbox .th>div{display:flex;align-items:center;gap:12px}
+.req{background:var(--tan);color:#fff;font-size:36px;font-weight:700;line-height:1.5;border-radius:70px;padding:4px 24px;flex:none}
+.tbox .th b{font-size:42px;font-weight:700;line-height:1.5}
+.chk{display:flex;align-items:center;gap:12px;font-size:36px;font-weight:700;line-height:1.5;flex:none}
+.chk i{width:52px;height:52px;border-radius:10px;border:6px solid #D9D9D9;display:grid;place-items:center;position:relative}
+.chk i::after{content:"";position:absolute;inset:-18px}
 .chk.on i{background:var(--tan);border-color:var(--tan)}
-.tbody{height:290px;overflow-y:auto;font-size:28px;line-height:1.7;color:var(--t2);padding-top:16px;-webkit-user-select:text;user-select:text}
-.tbody p{margin:0 0 10px}
-.note{font-size:34px;line-height:1.6;text-align:center;color:var(--t2);margin-top:44px}
-.prog{width:760px}
-.prog .ph{display:flex;justify-content:space-between;font-size:42px;font-weight:500;margin-bottom:20px}
-.prog .ph em{font-style:normal;color:var(--t4)}.prog .ph em b{color:var(--ink);font-weight:600}
-.bar{height:16px;border-radius:8px;background:#ECECEE;overflow:hidden}.bar i{display:block;height:100%;background:var(--tan);transition:width .2s linear}
-.scanbox{width:760px;height:480px;margin-top:40px;border-radius:16px;background:var(--bg);position:relative;overflow:hidden;display:grid;place-items:center}
-.scanbox .ln{position:absolute;left:40px;right:40px;height:6px;border-radius:3px;background:var(--tan);box-shadow:0 0 24px var(--tan);animation:scan 1.6s ease-in-out infinite alternate}
-@keyframes scan{from{top:60px}to{top:410px}}
-.rcpt{width:760px;padding:36px}
+.tbox hr{border:0;border-top:2px solid var(--line);margin:18px 0 0}
+.tbody{position:relative;display:flex;gap:4px}
+.tbody .tx{flex:1;height:420px;overflow-y:auto;font-size:32px;font-weight:500;line-height:1.6;scrollbar-width:none;-webkit-user-select:text;user-select:text;padding-bottom:90px}
+.tbody .tx::-webkit-scrollbar{display:none}
+.tbody .tx p{margin:0 0 51px}
+.tbody .sb{width:10px;height:200px;border-radius:30px;background:#D9D9D9;flex:none}
+.fade{left:9px;top:0;width:742px;height:590px;border-radius:16px;background:linear-gradient(rgba(255,255,255,0) 78%,#fff);pointer-events:none}
+.note{font-size:36px;font-weight:500;line-height:1.6;text-align:center;color:var(--t2)}
+.prog .hh{display:flex;justify-content:space-between;height:67px;font-size:42px;font-weight:500;line-height:1.6}
+.prog .hh em{font-style:normal;color:var(--t4)}.prog .hh em b{color:var(--ink);font-weight:600}
+.bar{height:20px;border-radius:10px;background:#ECECEE;overflow:hidden;margin-top:30px}.bar i{display:block;height:100%;background:var(--tan);transition:width .2s linear}
+.scan .ln{position:absolute;left:40px;right:40px;height:6px;border-radius:3px;background:var(--tan);box-shadow:0 0 24px var(--tan);animation:scan 1.6s ease-in-out infinite alternate}
+@keyframes scan{from{top:70px}to{top:600px}}
+.rcpt{padding:36px;display:flex;flex-direction:column;justify-content:space-between}
 .rcpt .lb{font-size:28px;font-weight:700;color:var(--t3);line-height:1.6}
-.rcpt .rn{font-size:42px;font-weight:500;line-height:1.6;margin-bottom:26px}
-.rl{display:flex;justify-content:space-between;font-size:36px;line-height:1.6}
-.rl b{font-weight:700}.rl span{font-weight:500;white-space:nowrap}
-.rt{border-top:2px solid var(--line);margin-top:22px;padding-top:20px;display:flex;justify-content:space-between;align-items:flex-end}
-.rt b{font-size:36px;line-height:1.6}.rt em{font-style:normal;font-size:54px;font-weight:700;color:var(--tan);line-height:1.5;white-space:nowrap}
-.tiles{display:flex;gap:24px;margin-top:56px}
-.pt{width:281px;height:300px;border-radius:19px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;font-size:33px;font-weight:700;box-shadow:var(--sh)}
+.rcpt .rn{font-size:42px;font-weight:500;line-height:1.6;margin-top:8px}
+.rls{display:flex;flex-direction:column;gap:16px}
+.rl{display:flex;justify-content:space-between;font-size:36px;line-height:1.6;white-space:nowrap}
+.rl b{font-weight:700}.rl span{font-weight:500}
+.rt{border-top:2px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;align-items:flex-end}
+.rt b{font-size:36px;line-height:1.6}.rt em{font-style:normal;font-size:54px;font-weight:700;color:var(--tan);line-height:1.6;white-space:nowrap}
+.tiles{left:95px;top:1220px;display:flex;gap:24px}
+.pt{width:281px;height:334px;border-radius:19px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;font-size:33px;font-weight:700;line-height:1.3;box-shadow:var(--sh)}
 .pt.card{background:var(--tan)}.pt.cash{background:var(--charcoal)}.pt.mile{background:var(--teal)}
 .pt:active{filter:brightness(.92)}
-.slots{display:flex;gap:35px;margin-bottom:50px}
-.slots span{width:114px;height:150px;border-radius:14px;background:var(--bg);display:grid;place-items:center;font-size:80px;font-weight:700}
-.slots span.cur{box-shadow:inset 0 0 0 4px var(--tan);background:#fff}
-.kp{display:grid;grid-template-columns:repeat(3,167px);gap:20px 32px}
-.kp button{height:96px;border-radius:14px;border:3px solid var(--border);background:#fff;font-size:40px;font-weight:500}
-.kp button.s{font-size:32px}
-.kp button:active{background:var(--tan-tint)}
-.phin{width:760px;height:96px;border-radius:14px;border:3px solid var(--border);font-size:40px;font-weight:500;display:flex;align-items:center;padding:0 30px;margin-bottom:44px;white-space:nowrap}
+.slot{width:114px;height:160px;border-radius:14px;background:var(--bg);display:grid;place-items:center;font-size:80px;font-weight:700}
+.slot.cur{box-shadow:inset 0 0 0 4px var(--tan);background:#fff}
+.key{height:100px;border-radius:14px;border:2px solid var(--border);background:#fff;font-size:36px;font-weight:500}
+.key.s{font-size:32px}.key:active{background:var(--tan-tint)}
+.phin{left:165px;top:680px;width:760px;height:80px;border-radius:14px;border:2px solid var(--border);font-size:36px;font-weight:500;display:flex;align-items:center;padding:0 30px;white-space:nowrap}
 .phin.on{border-color:var(--tan)}.phin .ph{color:var(--t4)}
-.room{font-size:190px;font-weight:800;line-height:1.05;color:var(--tan);letter-spacing:-4px}
-.cashmeter{font-size:50px;font-weight:700;margin-top:44px;white-space:nowrap}
-.cashmeter em{font-style:normal;color:var(--tan)}
+@keyframes slideout{0%{transform:translateY(-60px);opacity:0}40%{opacity:1}100%{transform:translateY(40px);opacity:1}}
+.keycard{animation:slideout 1.8s ease-in-out infinite alternate}
+.spin{width:150px;height:150px;border-radius:50%;border:12px solid #ECECEE;border-top-color:var(--tan);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
 </style>
 
 <style>
-/* 팝업 */
-.dim{position:absolute;inset:0;background:rgba(40,40,42,.55);display:grid;place-items:center;z-index:50}
-.pop{width:829px;min-height:900px;background:#fff;border-radius:16px;position:relative;padding:150px 50px 50px;display:flex;flex-direction:column;align-items:center;text-align:center}
-.pop .x{position:absolute;right:32px;top:14px;display:flex;align-items:center;gap:12px;font-size:40px;font-weight:700;padding:10px}
-.pop h2{margin:0;font-size:58px;font-weight:600;line-height:1.6}
-.pop p{margin:20px 0 0;font-size:40px;line-height:1.6;color:var(--t2)}
-.pop .body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;padding:30px 0}
-.pop .bt{display:flex;gap:58px;width:100%}
+/* 팝업 (와이어프레임: 829×1037, 위 400) */
+.dim{position:absolute;left:0;top:0;width:1080px;background:rgba(40,40,42,.55);z-index:50}
+.pop{position:absolute;left:125px;top:400px;width:829px;height:1037px;background:#fff;border-radius:16px;overflow:hidden;z-index:51}
+.pop .x{position:absolute;left:681px;top:12px;display:flex;align-items:center;gap:12px;font-size:40px;font-weight:700;line-height:1.38;padding:0}
+.pop .x::after{content:"";position:absolute;inset:-20px}
+.pop h2{position:absolute;left:0;width:100%;top:180px;margin:0;text-align:center;font-size:58px;font-weight:600;line-height:1.6;white-space:nowrap}
+.pop .bt{position:absolute;left:50px;top:797px;width:728px;display:flex;gap:58px}
 .pop .bt .btn{flex:1;width:auto}
-.pop .amt{font-size:50px;font-weight:500;line-height:1.8;margin-top:40px}.pop .amt b{color:var(--tan)}
-.pop small{font-size:30px;font-weight:500;color:var(--t3)}
-.sig{width:728px;height:400px;border-radius:16px;background:var(--bg);touch-action:none;display:block}
-.timer{font-size:40px;font-weight:500;color:var(--t2);margin-top:10px;font-variant-numeric:tabular-nums}
-.ring{width:300px;height:300px;border-radius:50%;background:var(--tan-wash);display:grid;place-items:center;position:relative}
+.pop .c{position:absolute;left:0;width:100%;text-align:center}
+.pop .cap{font-size:30px;font-weight:500;line-height:1.8}
+.pop .amt{font-size:50px;font-weight:500;line-height:1.8;white-space:nowrap}.pop .amt b{color:var(--tan);font-weight:700}
+.pop .msg{font-size:40px;font-weight:500;line-height:1.6;color:var(--t2)}
+.sig{display:block;width:728px;height:420px;border-radius:16px;background:var(--bg);touch-action:none}
+.ring{width:300px;height:300px;border-radius:50%;background:var(--tan-wash);display:grid;place-items:center;position:relative;margin:0 auto}
 .ring::before,.ring::after{content:"";position:absolute;inset:0;border-radius:50%;border:4px solid var(--tan);animation:pulse 1.8s ease-out infinite;opacity:0}
 .ring::after{animation-delay:.9s}
 @keyframes pulse{from{transform:scale(.6);opacity:.8}to{transform:scale(1.15);opacity:0}}
-.spin{width:150px;height:150px;border-radius:50%;border:12px solid #ECECEE;border-top-color:var(--tan);animation:sp 1s linear infinite}
-@keyframes sp{to{transform:rotate(360deg)}}
-@keyframes slideout{0%{transform:translateY(-60px);opacity:0}40%{opacity:1}100%{transform:translateY(40px);opacity:1}}
-.keycard{animation:slideout 1.8s ease-in-out infinite alternate}
 </style>
 </div>
 
@@ -189,14 +185,14 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 /* ───────── 데이터 (UT 팀이 바꿔도 되는 값) ───────── */
 const IMG='/img/';
 const TYPES=[
- {id:'standard',name:'스탠다드',img:IMG+'standard.jpg',base:2,max:3,price:50000,struct:'2인 침대 1개, 샤워 부스',feat:'창가 테이블',floor:4,rooms:['401','402','405','407']},
- {id:'deluxe',name:'디럭스 더블',img:IMG+'deluxe.jpg',base:2,max:3,price:60000,struct:'2인 침대 1개, 욕조',feat:'스타일러, 1인 소파 2개',floor:5,rooms:['501','502','503']},
- {id:'twin',name:'디럭스 트윈',img:IMG+'twin.jpg',base:2,max:2,price:60000,struct:'1인 침대 2개, 샤워 부스',feat:'스타일러',floor:3,rooms:['301','302']}
+ {id:'standard',name:'스탠다드',img:IMG+'standard.jpg',base:2,max:3,price:50000,struct:'2인 침대 1개, 샤워 부스',feat:'창가 테이블',rooms:['401','402','405','407']},
+ {id:'deluxe',name:'디럭스 더블',img:IMG+'deluxe.jpg',base:2,max:3,price:60000,struct:'2인 침대 1개, 욕조',feat:'스타일러, 1인 소파 2개',rooms:['501','502','503']},
+ {id:'twin',name:'디럭스 트윈',img:IMG+'twin.jpg',base:2,max:2,price:60000,struct:'1인 침대 2개, 샤워 부스',feat:'스타일러',rooms:['301','302']}
 ];
 const QUICK={type:'deluxe',room:'502'};           /* 빠른 입실 때 배정되는 객실 (UT 재현성을 위해 고정) */
 const PERSON_FEE=10000, EXT_FEE=5000 /*30분당*/, CHECKOUT_H=10, CHECKIN_H=17;
 const MAX_PEOPLE=4, MAX_NIGHTS=5, MAX_EXT=120, SIGN_OVER=50000, RETURN_SEC=10;
-const TERMS=[['숙박시설 이용 약관',['성인인 고객이 미성년자를 데리고 방문하여 결제하거나 결제 후 미성년자를 입실시킨 경우, 미성년자가 본 숙박시설의 서비스를 이용하거나 이용하려 하였다고 의심할 만한 합리적 이유가 있을 경우 등 숙박시설에 이를 고지하지 않음으로 인해 본 숙박시설에게 손해가 발생한 경우, 제12조 (고객의 성실고지의무)에 따라 발생하는 모든 책임은 고객이 부담하며 이로 인해 본 숙박시설에 발생한 손해는 고객이 배상하여야 합니다.','또한 이용 과정에서 허위 내용을 등록하거나 타인의 정보를 도용했을 경우, 제15조 (고객의 의무)에 따라 관련 법적 조치를 받을 수 있습니다.','제1조 (목적) 본 약관은 본 숙박시설과 고객 간의 권리와 의무에 대하여 규정함을 그 목적으로 합니다.','제2조 (용어의 정의) 본 약관에서 사용하는 용어의 정의는 다음과 같습니다.']],['미성년자 출입통제에 대한 동의',null]];
+const TERMS_TEXT=['성인인 고객이 미성년자를 데리고 방문하여 결제하거나 결제 후 미성년자를 입실시킨 경우, 미성년자가 본 숙박시설의 서비스를 이용하거나 이용하려 하였다고 의심할 만한 합리적 이유가 있을 경우 등 숙박시설에 이를 고지하지 않음으로 인해 본 숙박시설에게 손해가 발생한 경우, 제12조 (고객의 성실고지의무)에 따라 발생하는 모든 책임은 고객이 부담하며 이로 인해 본 숙박시설에 발생한 손해는 고객이 배상하여야 합니다.','또한 이용 과정에서 허위 내용을 등록하거나 타인의 정보를 도용했을 경우, 제15조 (고객의 의무)에 따라 관련 법적 조치를 받을 수 있습니다.','제1조 (목적)<br>본 약관은 본 숙박시설과 고객 간의 권리와 의무에 대하여 규정함을 그 목적으로 합니다.','제2조 (용어의 정의)<br>본 약관에서 사용하는 용어의 정의는 다음과 같습니다.'];
 
 /* ───────── 상태 ───────── */
 const $app=document.getElementById('app'),$stage=document.getElementById('stage');
@@ -212,7 +208,7 @@ const total=()=>stayPrice(T())+extFee(S.ext);
 function outDay(){const d=new Date();d.setDate(d.getDate()+S.nights);return d}
 const dayWord=d=>S.nights===1?'내일':S.nights===2?'모레':`${d.getMonth()+1}월 ${d.getDate()}일`;
 function clockWord(mins){const h=Math.floor(mins/60),m=mins%60;return `${h<12?'오전':'오후'} ${h%12||12}시${m?` ${m}분`:''}`}
-const outWord=(withWd)=>{const d=outDay();return `${dayWord(d)}${withWd?`(${WD[d.getDay()]})`:''} ${clockWord(CHECKOUT_H*60+S.ext)}`};
+const outWord=wd=>{const d=outDay();return `${dayWord(d)}${wd?`(${WD[d.getDay()]})`:''} ${clockWord(CHECKOUT_H*60+S.ext)}`};
 const inWord=()=>new Date().getHours()<CHECKIN_H?`오늘 ${CHECKIN_H}시 이후`:'지금 바로';
 
 /* ───────── 이동 ───────── */
@@ -225,86 +221,131 @@ let toastT;function toast(m){$stage.querySelector('.toast')?.remove();const d=do
 
 /* ───────── 그림 ───────── */
 const I={
- minus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12h14"/></svg>',
- plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg>',
- x:'<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>',
+ minus:'<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="7.4"><path d="M0 14h28"/></svg>',
+ plus:'<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="7.4"><path d="M0 14h28M14 0v28"/></svg>',
+ x:'<svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>',
  tick:(c='#fff',s=44)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`,
- ok:'<svg width="300" height="300" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#FBF6EF" stroke="#C4955F" stroke-width="6"/><path d="M36 62l16 16 32-34" fill="none" stroke="#C4955F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
- none:'<svg width="300" height="300" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#F1F1F3"/><path d="M30 74V50h60v24M30 66h60M38 50v-8h18v8" fill="none" stroke="#888" stroke-width="5" stroke-linejoin="round"/><path d="M28 28l64 64" stroke="#888" stroke-width="5" stroke-linecap="round"/></svg>',
- card:'<svg width="76" height="76" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 9.5h19" stroke-width="2.6"/><path d="M6 15h4"/></svg>',
- cash:'<svg width="76" height="76" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M5.5 9v6M18.5 9v6"/></svg>',
- mile:'<svg width="76" height="76" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.8l1.6 3.3 3.6.5-2.6 2.5.6 3.6L12 15l-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z"/></svg>',
+ ok:'<svg width="320" height="320" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#FBF6EF" stroke="#C4955F" stroke-width="6"/><path d="M36 62l16 16 32-34" fill="none" stroke="#C4955F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ none:'<svg width="320" height="320" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#F1F1F3"/><path d="M30 74V50h60v24M30 66h60M38 50v-8h18v8" fill="none" stroke="#888" stroke-width="5" stroke-linejoin="round"/><path d="M28 28l64 64" stroke="#888" stroke-width="5" stroke-linecap="round"/></svg>',
+ card:'<svg width="71" height="71" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 9.5h19" stroke-width="2.6"/><path d="M6 15h4"/></svg>',
+ cash:'<svg width="71" height="71" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M5.5 9v6M18.5 9v6"/></svg>',
+ mile:'<svg width="71" height="71" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.8l1.6 3.3 3.6.5-2.6 2.5.6 3.6L12 15l-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z"/></svg>',
  phone:'<svg width="120" height="120" viewBox="0 0 24 24" fill="#C4955F"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>'
 };
-const idFig=(w=560)=>`<svg width="${w}" height="${Math.round(w*.62)}" viewBox="0 0 260 161"><path d="M118 4l112 52v100L118 108z" fill="#ECECEE" stroke="#A8A8AD" stroke-width="2"/><path d="M118 4v104" stroke="#CFCFD3" stroke-width="2"/><g transform="translate(14 96) skewX(-30) scale(1 .6)"><rect width="150" height="96" rx="8" fill="#fff" stroke="#C4955F" stroke-width="3"/><circle cx="36" cy="38" r="14" fill="#F2E6D6"/><path d="M14 80c4-16 40-16 44 0" fill="#F2E6D6"/><path d="M74 30h60M74 46h60M74 62h50M74 78h40" stroke="#DDD" stroke-width="7"/></g></svg>`;
-const idCard=`<svg width="420" height="270" viewBox="0 0 150 96"><rect width="150" height="96" rx="8" fill="#fff" stroke="#CFCFD3" stroke-width="2"/><circle cx="36" cy="40" r="15" fill="#F2E6D6"/><path d="M14 82c4-17 40-17 44 0" fill="#F2E6D6"/><path d="M74 30h60M74 46h60M74 62h50M74 78h40" stroke="#DDD" stroke-width="7"/></svg>`;
-const slot=(inner='')=>`<svg width="420" height="300" viewBox="0 0 140 100"><rect x="10" y="8" width="120" height="16" rx="5" fill="#2A2B2D"/>${inner}</svg>`;
+const idFig=w=>`<svg width="${w}" height="${Math.round(w*.62)}" viewBox="0 0 260 161"><path d="M118 4l112 52v100L118 108z" fill="#ECECEE" stroke="#A8A8AD" stroke-width="2"/><path d="M118 4v104" stroke="#CFCFD3" stroke-width="2"/><g transform="translate(14 96) skewX(-30) scale(1 .6)"><rect width="150" height="96" rx="8" fill="#fff" stroke="#C4955F" stroke-width="3"/><circle cx="36" cy="38" r="14" fill="#F2E6D6"/><path d="M14 80c4-16 40-16 44 0" fill="#F2E6D6"/><path d="M74 30h60M74 46h60M74 62h50M74 78h40" stroke="#DDD" stroke-width="7"/></g></svg>`;
+const idCard=`<svg width="440" height="282" viewBox="0 0 150 96"><rect width="150" height="96" rx="8" fill="#fff" stroke="#CFCFD3" stroke-width="2"/><circle cx="36" cy="40" r="15" fill="#F2E6D6"/><path d="M14 82c4-17 40-17 44 0" fill="#F2E6D6"/><path d="M74 30h60M74 46h60M74 62h50M74 78h40" stroke="#DDD" stroke-width="7"/></svg>`;
+const slot=(inner='')=>`<svg width="400" height="286" viewBox="0 0 140 100"><rect x="10" y="8" width="120" height="16" rx="5" fill="#2A2B2D"/>${inner}</svg>`;
 const cardIn=slot('<rect x="34" y="16" width="72" height="56" rx="5" fill="#C4955F"/><rect x="44" y="50" width="14" height="10" rx="2" fill="#F2E6D6"/>');
 const keyOut=`<svg width="420" height="320" viewBox="0 0 140 106"><rect x="10" y="8" width="120" height="16" rx="5" fill="#2A2B2D"/><g class="keycard"><rect x="34" y="20" width="72" height="56" rx="5" fill="#C4955F"/><circle cx="52" cy="44" r="8" fill="none" stroke="#fff" stroke-width="3"/><path d="M60 44h26M78 44v8M86 44v6" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g></svg>`;
-const cashIn=slot('<rect x="24" y="16" width="92" height="44" rx="3" fill="#6B9E9B"/><circle cx="70" cy="38" r="10" fill="none" stroke="#fff" stroke-width="3"/><path d="M34 26v24M106 26v24" stroke="#fff" stroke-width="3"/>');
+const cashSlot=slot('<rect x="24" y="16" width="92" height="44" rx="3" fill="#6B9E9B"/><circle cx="70" cy="38" r="10" fill="none" stroke="#fff" stroke-width="3"/><path d="M34 26v24M106 26v24" stroke="#fff" stroke-width="3"/>');
 
-/* ───────── 공통 조각 ───────── */
+/* ───────── 공통 조각 (좌표는 와이어프레임 px) ───────── */
+const at=(x,y,w,h)=>`left:${x}px;top:${y}px;${w?`width:${w}px;`:''}${h?`height:${h}px;`:''}`;
 const STEP={type:0,opts:1,quick:1,assign:2,confirm:2,types:2,rooms:2,done:2,none:2,terms:3,idStart:3,idScan:3,idOk:3,pay:4,cardProc:4,cardDone:4,cashProc:4,cashDone:4,mile:4,park:4,end:4};
 const STEPS=['유형','옵션','객실','인증','결제'];
 const NOBACK=['assign','idScan','cardProc','cashProc','cardDone','cashDone','park','end'];
-function HD(){const n=STEP[S.scr];return `<div class="hd"><div class="r1"><span data-reset>파라다이스 모텔</span><button data-a="oos" data-d="언어">한국어</button></div>${n===undefined?'':`<div class="steps">${STEPS.map((s,i)=>`<div class="stp${i===n?' on':''}"><i></i>${s}</div>`).join('')}</div>`}</div>`}
-const TT=(h,sub='')=>`<div class="tt"><h1>${h}</h1>${sub?`<p class="sub">${sub}</p>`:''}</div>`;
-const FT=()=>`<div class="ft"><button class="fb${NOBACK.includes(S.scr)||!hist.length?' dis':''}" data-a="back">뒤로</button><button class="fb call" data-a="call">직원 연결</button><button class="fb" data-a="home">처음으로</button></div>`;
-const B=(t,a,k='p',extra='')=>`<button class="btn ${k}" data-a="${a}" ${extra}>${t}</button>`;
-const ACT=(...b)=>`<div class="act">${b.join('')}</div>`;
-const LNK=(t='',a='')=>`<div class="lnk">${t?`<button data-a="${a}">${t}</button>`:''}</div>`;
-const stepper=(k,v,unit,minD,maxD)=>`<div class="stepper"><button class="pm${minD?' dis':''}" data-a="dec" data-k="${k}" aria-label="줄이기">${I.minus}</button><span class="v">${v}<small>${unit}</small></span><button class="pm${maxD?' dis':''}" data-a="inc" data-k="${k}" aria-label="늘리기">${I.plus}</button></div>`;
-function roomCard(){const t=T();return `<div class="card rc"><img src="${t.img}" alt="${t.name} 사진"><div class="in"><div class="nm"><span>${t.name}</span><em>${S.room}호실</em></div><div class="kv"><b>구조</b><span>${t.struct}</span></div><div class="kv"><b>특징</b><span>${t.feat}</span></div><div class="kv"><b>가격</b><span class="pr">${won(stayPrice(t))}원</span></div></div></div>`}
-function receipt(){const t=T(),xp=Math.max(0,S.people-t.base),xn=S.nights-1;
+function HD(){const n=STEP[S.scr];return `<div class="a hd"><div class="r1"><span data-reset>파라다이스 모텔</span><button data-a="oos">한국어</button></div>${n===undefined?'':`<div class="steps">${STEPS.map((s,i)=>`<div class="stp${i===n?' on':''}"><i></i>${s}</div>`).join('')}</div>`}</div>`}
+const H1=(t,sub,subPx)=>`<h1 class="a h1">${t}</h1>${sub?`<p class="a sub"${subPx?` style="font-size:${subPx}px"`:''}>${sub}</p>`:''}`;
+const FT=()=>`<div class="a ft"><button class="fb${NOBACK.includes(S.scr)||!hist.length?' dis':''}" data-a="back">뒤로</button><button class="fb call" data-a="call">직원 연결</button><button class="fb" data-a="home">처음으로</button></div>`;
+const B=(t,a,k='p')=>`<button class="btn ${k}" data-a="${a}">${t}</button>`;
+const ROW2=(b1,b2,y=1400)=>`<div class="a row2" style="top:${y}px">${b1}${b2}</div>`;
+const ONE=(b,y=1400,x=314)=>`<div class="a" style="${at(x,y)}">${b}</div>`;
+const LNK=(t,a,y)=>`<div class="a lnk" style="top:${y}px"><button data-a="${a}">${t}</button></div>`;
+const TIP=(t,x,y)=>`<div class="a tip" style="${at(x,y)}"><span>${t}</span><i></i></div>`;
+const BOX=(x,y,w,h,inner,cls='')=>`<div class="a ph-box ${cls}" style="${at(x,y,w,h)}">${inner}</div>`;
+const stepper=(k,v,unit,minD,maxD,big)=>`<div class="stepper${big?' big':''}"><button class="pm${minD?' dis':''}" data-a="dec" data-k="${k}" aria-label="줄이기">${I.minus}</button><span class="v">${v}<small>${unit}</small></span><button class="pm${maxD?' dis':''}" data-a="inc" data-k="${k}" aria-label="늘리기">${I.plus}</button></div>`;
+function receipt(x,y){const t=T(),xp=Math.max(0,S.people-t.base),xn=S.nights-1;
  const lines=[['기본 금액',`${won(t.price)} 원`]];
  if(xn)lines.push([`숙박 ${xn}일 추가`,`+${won(xn*t.price)} 원`]);
  if(xp)lines.push([`인원 ${xp}명 추가`,`+${won(xp*PERSON_FEE)} 원`]);
  if(S.ext)lines.push([`체크아웃 연장 ${S.ext}분`,`+${won(extFee(S.ext))} 원`]);
- return `<div class="card rcpt"><div class="lb">결제 내역</div><div class="rn">${t.name} · ${S.room}호</div>${lines.map(([a,b])=>`<div class="rl"><b>${a}</b><span>${b}</span></div>`).join('')}<div class="rt"><b>총 결제 금액${S.pay?`<br>${S.pay==='card'?'카드':'현금'}`:''}</b><em>${won(total())}원</em></div></div>`}
-const scr=(body)=>`<div class="scr">${HD()}${body}${FT()}</div>`;
+ return `<div class="a card rcpt" style="${at(x,y,760,620)}"><div><div class="lb">결제 내역</div><div class="rn">${t.name}</div></div><div class="rls">${lines.map(([a,b])=>`<div class="rl"><b>${a}</b><span>${b}</span></div>`).join('')}</div><div class="rt"><b>총 결제 금액${S.pay?`<br>${S.pay==='card'?'카드':'현금'}`:''}</b><em>${won(total())}원</em></div></div>`}
+const scr=body=>`<div class="scr">${HD()}${body}${FT()}</div>`;
 
-/* ───────── 화면 ───────── */
+/* ───────── 화면 (와이어프레임 프레임별 좌표) ───────── */
 const V={};
-V.home=()=>scr(`${TT('안녕하세요.<br>무엇을 도와드릴까요?')}<div class="mid"><div class="choices" style="height:500px"><button class="ch rec" data-a="walkin"><b>비예약</b><span>여기서 결제하고 이용해요</span></button><button class="ch" data-a="oos" data-d="예약"><b>예약</b><span>미리 결제했어요</span></button></div><button class="cobar" data-a="oos" data-d="체크아웃">체크아웃</button></div>${LNK('객실 번호를 알고싶어요','oos')}`);
-V.type=()=>scr(`${TT('어떻게 이용하시나요?')}<div class="mid"><div class="choices" style="height:600px"><button class="ch rec" data-a="stay"><b>숙박</b><span>밤에 자고 다음 날 나가요</span></button><button class="ch" data-a="oos" data-d="대실"><b>대실</b><span>몇 시간만 쉬었다 가요</span></button></div></div>${LNK()}`);
-V.opts=()=>{const d=new Date();return scr(`${TT('이용 인원과 기간을 정해주세요.',`오늘은 ${d.getMonth()+1}월 ${d.getDate()}일 ${WD[d.getDay()]}요일이에요.`)}<div class="mid" style="justify-content:flex-start;padding-top:70px"><div class="card orow"><b>인원</b>${stepper('people',S.people,'명',S.people<=1,S.people>=MAX_PEOPLE)}</div><div class="card orow"><b>기간</b>${stepper('nights',S.nights,'박',S.nights<=1,S.nights>=MAX_NIGHTS)}</div></div>${ACT(B('이대로 진행할게요','optsNext'))}${LNK()}`)};
-V.quick=()=>scr(`${TT('선택하신 날짜와 인원에 맞게<br>빠른 입실을 도와드릴까요?')}<div class="mid"><div class="choices" style="height:560px"><button class="ch rec" data-a="browse"><b>아니요</b><span>둘러보고 결정할래요</span></button><button class="ch" data-a="quickYes"><b>네</b><span>빠르게 입실할래요</span></button></div></div>${LNK()}`);
-V.assign=()=>scr(`${TT('랜덤으로 객실을 배정중이에요','빠르게 방 배정을 도와드릴게요. 요금은 모두 같아요.')}<div class="mid"><div class="shuffle" id="shuf">${TYPES.map(t=>`<div class="s"><img src="${t.img}" alt=""></div>`).join('')}</div></div>${LNK()}`);
-V.confirm=()=>scr(`${TT('이 방으로 하시겠어요?',`${S.people}명 · ${S.nights}박 · ${dayWord(outDay())} ${clockWord(CHECKOUT_H*60)} 퇴실 일정`)}<div class="mid">${roomCard()}</div>${ACT(B(S.quick?'직접 선택할래요':'다시 선택할래요','browse','s'),B('결정했어요','decide'))}${LNK()}`);
-V.types=()=>scr(`${TT('방 종류 먼저 골라주세요')}<div class="mid" style="justify-content:flex-start;padding-top:24px"><div class="tlist" id="tlist">${TYPES.map(t=>{const dis=S.people>t.max;return `<button class="ti${S.pickType===t.id?' on':''}${dis?' dis':''}" data-a="pickType" data-t="${t.id}"><div class="ph"><img src="${t.img}" alt="${t.name} 사진"><span class="ck">${I.tick()}</span></div><div class="info"><h3>${t.name}${dis?'<span class="badge">인원 초과</span>':''}</h3><dl class="kv3"><dt>가격</dt><dd class="pr">${won(stayPrice(t))}원</dd><dt>방 구조</dt><dd>${t.struct}</dd><dt>최대 인원</dt><dd>${t.max}명</dd></dl></div></button>`}).join('')}</div></div>${ACT(B('선택을 완료했어요','typesNext',S.pickType?'p':'off'))}${LNK()}`);
-V.rooms=()=>{const t=T(S.pickType);return scr(`${TT('객실을 선택해주세요',`${t.name} · 비어 있는 객실이에요`)}<div class="mid" style="justify-content:flex-start;padding-top:60px"><div class="grid"><div class="flr">${t.floor}층</div>${t.rooms.map(r=>`<button class="rb${S.pickRoom===r?' on':''}" data-a="pickRoom" data-r="${r}">${r}</button>`).join('')}</div></div>${ACT(B('선택을 완료했어요','roomsNext',S.pickRoom?'p':'off'))}${LNK()}`)};
-V.done=()=>scr(`${TT('객실 배정이 완료되었어요')}<div class="mid"><div class="card rc" style="padding-bottom:20px"><img src="${T().img}" alt="" style="height:240px"><div class="in"><div class="nm"><span>${T().name}</span><em>${S.room}호실</em></div><div class="kv"><b>들어가는 시간</b><span>${inWord()}</span></div><div class="kv"><b>나오는 시간</b><span>${outWord(true)}</span></div></div></div><div class="card tot"><span>총 이용 금액</span><em>₩${won(total())}</em></div></div><div style="height:100px"></div>${ACT(`<div style="position:relative"><span class="tip">신분증을 준비해주세요</span>${B('성인 인증 시작하기','toTerms')}</div>`)}${LNK()}`);
-V.none=()=>scr(`${TT('지금 이용 가능한 방이 없어요','인원이나 기간을 바꾸면 이용 가능한 방이 있을 수 있어요.')}<div class="mid">${I.none}</div>${ACT(B('조건 바꿀래요','changeCond','s'),B('직원에게 물어볼래요','call'))}${LNK()}`);
-V.terms=()=>scr(`${TT('필수 약관을 확인해주세요.','필수 약관에 모두 동의하셔야 이용이 가능해요.')}<div class="mid">${TERMS.map(([h,ps],i)=>`<div class="card terms"><div class="th"${ps?'':' style="border:0;padding:0"'}><span class="req">필수</span><b>${h}</b><button class="chk${S.terms[i]?' on':''}" data-a="term" data-n="${i}"><i>${S.terms[i]?I.tick('#fff',30):''}</i>동의함</button></div>${ps?`<div class="tbody">${ps.map(p=>`<p>${p}</p>`).join('')}</div>`:''}</div>`).join('')}</div>${ACT(B('동의하지 않습니다','disagree','s'),B('모두 동의합니다','agree'))}${LNK()}`);
-V.idStart=()=>scr(`${TT(S.guest===1?'신분증을 준비해주세요.':'다음 분의 신분증을 준비해주세요.',S.guest===1?`투숙 인원 ${S.people}명 중 <b>1명</b> 먼저 진행할게요.`:`투숙 인원 ${S.people}명 중 <b>${S.guest}번째</b> 분 차례예요.`)}<div class="mid">${idFig(600)}<p class="note">투숙객 모두 본인 신분증으로 성인 인증을 진행해야 합니다.<br>이를 어길 시 모든 책임은 투숙객에게 있습니다.</p></div>${ACT(B('다음','toScan'))}${LNK()}`);
-V.idScan=()=>scr(`${TT('신분증 인식 중이에요.','정상 동작중이니 잠시만 기다려주세요.')}<div class="mid"><div class="prog"><div class="ph"><span>진행중</span><em><b id="pct">${S.pct}</b> / 100(%)</em></div><div class="bar"><i id="pbar" style="width:${S.pct}%"></i></div></div><div class="scanbox">${idCard}<span class="ln"></span></div></div>${LNK()}`);
-V.idOk=()=>{const all=S.guest>=S.people;return scr(`${TT(all?(S.people>1?'모든 분의 성인 인증이 끝났어요.':'성인 인증에 성공했어요.'):'성인 인증에 성공했어요.',all&&S.people>1?`투숙 인원 ${S.people}명 모두 성공했어요.`:`투숙 인원 ${S.people}명 중 <b>${S.guest}명</b> 성공했어요.`)}<div class="mid">${I.ok}</div>${ACT(B('다음','idNext'))}${LNK()}`)};
-V.pay=()=>scr(`${TT('최종 결제할 금액을 안내드려요')}<div class="mid">${receipt()}<div class="tiles"><button class="pt card" data-a="payCard">${I.card}카드 결제</button><button class="pt cash" data-a="payCash">${I.cash}현금 결제</button><button class="pt mile" data-a="payMile">${I.mile}마일리지</button></div></div>${LNK()}`);
-V.cardProc=()=>scr(`${TT('카드 결제를 진행하고 있어요')}<div class="mid">${cardIn}<div class="spin" style="margin-top:40px"></div></div>${LNK()}`);
-V.cardDone=()=>scr(`${TT('카드 결제를 완료했어요.')}<div class="mid">${receipt()}</div><div style="height:60px"></div>${ACT(`<div style="position:relative"><span class="tip">카드를 꼭 챙겨주세요</span>${B('확인했어요','toPark')}</div>`)}${LNK('영수증을 받고싶어요','receipt')}`);
-V.cashProc=()=>scr(`${TT('현금을 넣어주세요')}<div class="mid"><button data-a="insertCash">${cashIn}</button><div class="cashmeter">넣은 금액 <em>${won(S.cashIn)}원</em> / 남은 금액 ${won(Math.max(0,total()-S.cashIn))}원</div><div style="margin-top:40px"><span class="ut">UT 안내 · 그림을 누르면 현금을 넣은 것으로 처리돼요</span></div></div>${LNK()}`);
-V.cashDone=()=>scr(`${TT('현금 결제를 완료했어요.')}<div class="mid">${receipt()}</div><div style="height:60px"></div>${ACT(`<div style="position:relative"><span class="tip">거스름돈을 꼭 챙겨주세요</span>${B('확인했어요','toPark')}</div>`)}${LNK('영수증을 받고싶어요','receipt')}`);
-const KP=`<div class="kp">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-a="key" data-n="${n}">${n}</button>`).join('')}<button class="s" data-a="key" data-n="C">전체 지움</button><button data-a="key" data-n="0">0</button><button data-a="key" data-n="B" aria-label="지우기">←</button></div>`;
-V.mile=()=>{const v=S.phone,f=v.length?`010-${v.slice(0,4)}${v.length>4?'-'+v.slice(4):''}`:'';return scr(`${TT('마일리지를 쓰시려면<br>휴대폰 번호를 입력해주세요')}<div class="mid"><div class="phin${v.length?' on':''}">${v.length?f:'<span class="ph">010-0000-0000 휴대폰 번호 전체 입력</span>'}</div>${KP}</div>${ACT(B('마일리지 안 쓸래요','mileNo','s'),B('입력을 완료했어요','mileOk',v.length===8?'p':'off'))}${LNK()}`)};
-V.park=()=>scr(`${TT('주차하셨다면 차량번호를<br>입력해주세요')}<div class="mid"><div class="slots">${[0,1,2,3].map(i=>`<span class="${i===S.car.length?'cur':''}">${S.car[i]||''}</span>`).join('')}</div>${KP}</div>${ACT(B('주차 안했어요','parkSkip','s'),B('입력을 완료했어요','parkOk',S.car.length===4?'p':'off'))}${LNK()}`);
-V.end=()=>scr(`<div class="mid" style="padding-top:40px"><div style="font-size:44px;font-weight:500;color:var(--t2)">입실 안내</div><div class="room">${S.room}호</div><p style="font-size:42px;line-height:1.55;text-align:center;margin:18px 0 0">카드키를 챙겨주세요.<br>편안한 시간 되세요.</p><div style="margin-top:30px">${keyOut}</div><p style="font-size:37px;color:var(--t4);margin:30px 0 0"><b id="cd" style="font-weight:600">${S.cd}</b>초 뒤 처음 화면으로 바뀌어요</p></div>${LNK()}`);
+V.home=()=>scr(`${H1('안녕하세요.<br>무엇을 도와드릴까요?')}
+ <button class="a ch rec" style="${at(60,660,null,531)}" data-a="walkin"><b>비예약</b><span>여기서 결제하고 이용해요</span></button>
+ <button class="a ch" style="${at(568,660,null,531)}" data-a="oos"><b>예약</b><span>미리 결제했어요</span></button>
+ <button class="a cobar" data-a="oos">체크아웃</button>${LNK('객실 번호를 알고싶어요','oos',1412)}`);
+V.type=()=>scr(`${H1('어떻게 이용하시나요?')}
+ <button class="a ch rec" style="${at(60,660,null,637)}" data-a="stay"><b>숙박</b><span>밤에 자고 다음 날 나가요</span></button>
+ <button class="a ch" style="${at(568,660,null,637)}" data-a="oos"><b>대실</b><span>몇 시간만 쉬었다 가요</span></button>`);
+V.opts=()=>{const d=new Date();return scr(`${H1('이용 인원과 기간을 정해주세요.',`오늘은 ${d.getMonth()+1}월 ${d.getDate()}일 ${WD[d.getDay()]}요일이에요.`)}
+ <div class="a card orow" style="${at(60,600,956)}"><b>인원</b>${stepper('people',S.people,'명',S.people<=1,S.people>=MAX_PEOPLE)}</div>
+ <div class="a card orow" style="${at(61,880,953)}"><b>기간</b>${stepper('nights',S.nights,'박',S.nights<=1,S.nights>=MAX_NIGHTS)}</div>
+ ${ONE(B('이대로 진행할게요','optsNext'),1340)}`)};
+V.quick=()=>scr(`${H1('선택하신 날짜와 인원에 맞게<br>빠른 입실을 도와드릴까요?')}
+ <button class="a ch rec" style="${at(60,660,null,637)}" data-a="browse"><b>아니요</b><span>둘러보고 결정할래요</span></button>
+ <button class="a ch" style="${at(568,660,null,637)}" data-a="quickYes"><b>네</b><span>빠르게 입실할래요</span></button>`);
+V.assign=()=>scr(`${H1('랜덤으로 객실을 배정중이에요','빠르게 방 배정을 도와드릴게요. 요금은 모두 같아요.',36)}
+ ${BOX(314,740,452,460,`<img class="shuf" id="shuf" src="${TYPES[0].img}" alt="">`)}`);
+V.confirm=()=>{const t=T();return scr(`${H1('이 방으로 하시겠어요?',`${S.people}명 · ${S.nights}박 · ${dayWord(outDay())} ${clockWord(CHECKOUT_H*60)} 퇴실 일정`)}
+ <div class="a card rc" style="${at(165,500,760,840)}"><img src="${t.img}" alt="${t.name} 사진" style="height:450px"><div class="in"><div class="nm"><span>${t.name}</span><em>${S.room}호실</em></div><div class="rows"><div class="kv"><b>구조</b><span>${t.struct}</span></div><div class="kv"><b>특징</b><span>${t.feat}</span></div><div class="kv"><b>가격</b><span class="pr">${won(stayPrice(t))}원</span></div></div></div></div>
+ ${ROW2(B(S.quick?'직접 선택할래요':'다시 선택할래요','browse','s'),B('결정했어요','decide'))}`)};
+V.types=()=>scr(`${H1('방 종류 먼저 골라주세요')}
+ <div class="a tlist" id="tlist">${TYPES.map(t=>{const dis=S.people>t.max;return `<button class="ti${S.pickType===t.id?' on':''}${dis?' dis':''}" data-a="pickType" data-t="${t.id}"><div class="im"><img src="${t.img}" alt="${t.name} 사진"><span class="ck">${I.tick()}</span></div><div class="nm">${t.name}${dis?'<span class="badge">인원 초과</span>':''}</div><dl><dt>가격</dt><dd class="pr">${won(stayPrice(t))}</dd><dt>방 구조</dt><dd>${t.struct}</dd><dt>최대 인원</dt><dd>${t.max}명</dd></dl></button>`}).join('')}<div class="pad"></div></div>
+ ${ONE(B('선택을 완료했어요','typesNext',S.pickType?'p':'off'),1340)}`);
+V.rooms=()=>{const t=T(S.pickType);return scr(`${H1('객실을 선택해주세요')}
+ ${t.rooms.map((r,i)=>`<button class="a rb${S.pickRoom===r?' on':''}" style="${at(60+250*i,520)}" data-a="pickRoom" data-r="${r}">${r}</button>`).join('')}
+ ${ONE(B('선택을 완료했어요','roomsNext',S.pickRoom?'p':'off'),1340)}`)};
+V.done=()=>{const t=T();return scr(`${H1('객실 배정이 완료되었어요')}
+ <div class="a card" style="${at(156,440,760,700)}"><img src="${t.img}" alt="" style="position:absolute;${at(25,25,710,393)}object-fit:cover;border-radius:16px"><div class="a" style="${at(35,429,690)}"><div class="kv" style="font-size:48px;line-height:1.5"><b>${t.name}</b><b style="color:var(--tan)">${S.room}호실</b></div><div style="display:flex;flex-direction:column;gap:16px;margin-top:40px"><div class="kv"><b>들어가는 시간</b><span>${inWord()}</span></div><div class="kv"><b>나오는 시간</b><span>${outWord(true)}</span></div></div></div></div>
+ <div class="a card tot" style="${at(156,1160,760,160)}"><span>총 이용 금액</span><em>₩${won(total())}</em></div>
+ ${ONE(B('성인 인증 시작하기','toTerms'),1340,313)}${TIP('신분증을 준비해주세요',374,1265)}`)};
+V.none=()=>scr(`${H1('지금 이용 가능한 방이 없어요','인원이나 기간을 바꾸면 이용 가능한 방이 있을 수 있어요.')}
+ ${BOX(258,658,564,480,I.none)}${ROW2(B('조건 바꿀래요','changeCond','s'),B('직원에게 물어볼래요','call'))}`);
+V.terms=()=>scr(`${H1('필수 약관을 확인해주세요.','필수 약관에 모두 동의하셔야 이용이 가능해요.',36)}
+ <div class="a" style="${at(164,500,760,610)}"><div class="a card tbox" style="${at(0,0,760,600)}"><div><div class="th"><div><span class="req">필수</span><b>숙박시설 이용 약관</b></div><button class="chk${S.terms[0]?' on':''}" data-a="term" data-n="0"><i>${S.terms[0]?I.tick('#fff',34):''}</i>동의함</button></div><hr></div><div class="tbody"><div class="tx">${TERMS_TEXT.map(p=>`<p>${p}</p>`).join('')}</div><span class="sb"></span></div></div><div class="a fade"></div></div>
+ <div class="a card tbox" style="${at(164,1134,760,176)}"><div class="th"><div><span class="req">필수</span><b>미성년자 출입통제에<br>대한 동의</b></div><button class="chk${S.terms[1]?' on':''}" data-a="term" data-n="1"><i>${S.terms[1]?I.tick('#fff',34):''}</i>동의함</button></div></div>
+ ${ROW2(B('동의하지 않습니다','disagree','s'),B('모두 동의합니다','agree'))}`);
+V.idStart=()=>scr(`${H1(S.guest===1?'신분증을 준비해주세요.':'다음 분의 신분증을 준비해주세요.',S.guest===1?`투숙 인원 ${S.people}명 중 <b>1명</b> 먼저 진행할게요.`:`투숙 인원 ${S.people}명 중 <b>${S.guest}번째</b> 분 차례예요.`)}
+ ${BOX(176,590,728,437,idFig(620))}<p class="a note" style="${at(86,1075,909)}margin:0">투숙객 모두 본인 신분증으로 성인 인증을 진행해야 합니다.<br>이를 어길 시 모든 책임은 투숙객에게 있습니다.</p>
+ ${ONE(B('다음','toScan'))}`);
+V.idScan=()=>scr(`${H1('신분증 인식 중이에요.','정상 동작중이니 잠시만 기다려주세요.')}
+ <div class="a prog" style="${at(160,540,760)}"><div class="hh"><span>진행중</span><em><b id="pct">${S.pct}</b> / 100(%)</em></div><div class="bar"><i id="pbar" style="width:${S.pct}%"></i></div></div>
+ <div class="a ph-box scan" style="${at(160,699,760,680)}background:var(--bg)">${idCard}<span class="ln"></span></div>`);
+V.idOk=()=>{const all=S.guest>=S.people,many=S.people>1;return scr(`${H1(all&&many?'모든 분의 성인 인증이 끝났어요.':'성인 인증에 성공했어요.',all&&many?`투숙 인원 ${S.people}명 모두 성공했어요.`:`투숙 인원 ${S.people}명 중 <b>${S.guest}명</b> 성공했어요.`)}
+ ${BOX(258,658,564,480,I.ok)}${ONE(B('다음','idNext'))}`)};
+V.pay=()=>scr(`${H1('최종 결제할 금액을 안내드려요')}${receipt(149,480)}
+ <div class="a tiles"><button class="pt card" data-a="payCard">${I.card}카드 결제</button><button class="pt cash" data-a="payCash">${I.cash}현금 결제</button><button class="pt mile" data-a="payMile">${I.mile}마일리지</button></div>`);
+V.cardProc=()=>scr(`${H1('카드 결제를 진행하고 있어요')}${BOX(258,658,564,480,`<div style="display:flex;flex-direction:column;align-items:center;gap:20px">${cardIn}<div class="spin"></div></div>`)}`);
+V.cardDone=()=>scr(`${H1('카드 결제를 완료했어요.')}${receipt(160,620)}${ONE(B('확인했어요','toPark'))}${TIP('카드를 꼭 챙겨주세요',388,1324)}${LNK('영수증을 받고싶어요','receipt',1572)}`);
+V.cashProc=()=>scr(`${H1('현금을 넣어주세요')}${BOX(258,658,564,480,`<button data-a="insertCash">${cashSlot}</button>`)}
+ <div class="a" style="${at(0,1220,1080)}text-align:center;font-size:54px;font-weight:700;line-height:1.6;white-space:nowrap">넣은 금액 <span style="color:var(--tan)">${won(S.cashIn)}원</span> / 남은 금액 ${won(Math.max(0,total()-S.cashIn))}원</div>
+ <div class="a" style="${at(0,1340,1080)}text-align:center"><span class="ut">UT 안내 · 그림을 누르면 현금을 넣은 것으로 처리돼요</span></div>`);
+V.cashDone=()=>scr(`${H1('현금 결제를 완료했어요.')}${receipt(160,620)}${ONE(B('확인했어요','toPark'))}${TIP('거스름돈을 꼭 챙겨주세요',351,1324)}${LNK('영수증을 받고싶어요','receipt',1572)}`);
+const KP=()=>{const keys=['1','2','3','4','5','6','7','8','9','C','0','B'],X=[256,455,655],W=[167,168,167];return keys.map((k,i)=>`<button class="a key${k==='C'?' s':''}" style="${at(X[i%3],820+120*Math.floor(i/3),W[i%3])}" data-a="key" data-n="${k}">${k==='C'?'전체 지움':k==='B'?'←':k}</button>`).join('')};
+V.park=()=>scr(`${H1('주차하셨다면 차량번호를<br>입력해주세요')}
+ ${[260,409,557,706].map((x,i)=>`<div class="a slot${i===S.car.length?' cur':''}" style="${at(x,600)}">${S.car[i]||''}</div>`).join('')}${KP()}
+ ${ROW2(B('주차 안했어요','parkSkip','s'),B('입력을 완료했어요','parkOk',S.car.length===4?'p':'off'))}`);
+V.mile=()=>{const v=S.phone,f=v.length?`010-${v.slice(0,4)}${v.length>4?'-'+v.slice(4):''}`:'';return scr(`${H1('마일리지를 쓰시려면<br>휴대폰 번호를 입력해주세요')}
+ <div class="a phin${v.length?' on':''}">${v.length?f:'<span class="ph">010-0000-0000 휴대폰 번호 전체 입력</span>'}</div>${KP()}
+ ${ROW2(B('마일리지 안 쓸래요','mileNo','s'),B('입력을 완료했어요','mileOk',v.length===8?'p':'off'))}`)};
+V.end=()=>scr(`<div class="a" style="${at(0,346,1080)}text-align:center;font-size:44px;font-weight:500;line-height:1.88;color:var(--t2)">입실 안내</div>
+ <div class="a" style="${at(0,415,1080,257)}text-align:center;font-size:200px;font-weight:800;line-height:1.28;color:var(--tan);letter-spacing:-4px">${S.room}호</div>
+ <div class="a" style="${at(0,672,1080)}text-align:center;font-size:36px;font-weight:500;line-height:1.78">카드키를 챙겨주세요.<br>편안한 시간 되세요.</div>
+ ${BOX(258,860,564,480,keyOut)}
+ <div class="a" style="${at(0,1440,1080)}text-align:center;font-size:36px;font-weight:500;line-height:1.66;color:var(--t4)"><b id="cd" style="font-weight:600">${S.cd}</b>초 뒤 처음 화면으로 바뀌어요</div>`);
 
-/* ───────── 팝업 ───────── */
+/* ───────── 팝업 (와이어프레임: 늦은 퇴실·중단 팝업은 하단 내비를 가리지 않음) ───────── */
 const X=`<button class="x" data-a="popClose">닫기 ${I.x}</button>`;
 const P={
- late:()=>`<div class="pop">${X}<h2>늦은 퇴실이 필요하세요?</h2><div class="body">${stepper('ext',S.extDraft,'분',S.extDraft<=30,S.extDraft>=MAX_EXT)}<small style="margin-top:6px">30분 단위 선택 가능</small><div class="amt">추가 금액 <b>${won(extFee(S.extDraft))}원</b></div><small>퇴실 시간 ${clockWord(CHECKOUT_H*60+S.extDraft)}</small></div><div class="bt">${B('아니요, 필요없어요','lateNo','s')}${B('네, 필요해요','lateYes')}</div></div>`,
- sign:()=>`<div class="pop">${X}<h2>서명을 해주세요</h2><div class="body"><canvas class="sig" id="sig" width="1456" height="800"></canvas><small style="margin-top:16px">결제 금액 ${won(total())}원</small></div><div class="bt">${B('다시 서명할래요','sigClear','s')}${B('서명했어요','sigOk',S.signed?'p':'off')}</div></div>`,
- calling:()=>`<div class="pop">${X}<h2>직원에게 연결중이에요</h2><div class="body"><div class="ring">${I.phone}</div></div><div class="bt">${B('취소하기','popClose')}</div></div>`,
- talking:()=>`<div class="pop">${X}<h2>통화중</h2><div class="timer" id="ctime">00:00:00</div><div class="body"><div class="ring">${I.phone}</div></div><div class="bt">${B('통화 종료하기','popClose')}</div></div>`,
- oos:()=>`<div class="pop" style="min-height:700px">${X}<h2>안내</h2><div class="body"><p style="margin:0">이번 테스트에서는<br>사용할 수 없는 메뉴예요.</p></div><div class="bt">${B('확인했어요','popClose')}</div></div>`,
- mileNA:()=>`<div class="pop" style="min-height:700px">${X}<h2>마일리지 안내</h2><div class="body"><p style="margin:0">이번 테스트에서는 마일리지 결제를<br>사용할 수 없어요.<br>다른 결제 수단을 골라주세요.</p></div><div class="bt">${B('확인했어요','mileBack')}</div></div>`,
- stopTerms:()=>`<div class="pop">${X}<div class="body"><h2>약관 동의를 그만두시겠어요?</h2><p>필수 약관에 동의하지 않으면<br>이용할 수 없어 처음 화면으로 돌아가요.</p></div><div class="bt">${B('네, 그만둘게요','home','s')}${B('다시 볼게요','popClose')}</div></div>`
+ late:{dim:1680,h:()=>`${X}<h2>늦은 퇴실이 필요하세요?</h2><div class="c" style="top:405px"><div style="display:flex;justify-content:center">${stepper('ext',S.extDraft,'분',S.extDraft<=30,S.extDraft>=MAX_EXT,true)}</div><div class="cap">30분 단위 선택 가능</div></div><div class="c amt" style="top:657px">추가 금액 <b>${won(extFee(S.extDraft))}원</b></div><div class="bt">${B('아니요, 필요없어요','lateNo','s')}${B('네, 필요해요','lateYes')}</div>`},
+ sign:{dim:1920,h:()=>`${X}<h2>서명을 해주세요</h2><div class="a" style="${at(50,319)}"><canvas class="sig" id="sig" width="1456" height="840"></canvas></div><div class="bt">${B('다시 서명할래요','sigClear','s')}${B('서명했어요','sigOk',S.signed?'p':'off')}</div>`},
+ calling:{dim:1920,h:()=>`${X}<h2>직원에게 연결중이에요</h2><div class="a ph-box" style="${at(190,299,450,382)}"><div class="ring">${I.phone}</div></div><div class="bt">${B('취소하기','popClose')}</div>`},
+ talking:{dim:1920,h:()=>`${X}<h2>통화중</h2><div class="c" style="top:281px;font-size:36px;font-weight:500;line-height:1.6;color:var(--t2);font-variant-numeric:tabular-nums" id="ctime">00:00:00</div><div class="a ph-box" style="${at(190,360,450,382)}"><div class="ring">${I.phone}</div></div><div class="bt">${B('통화 종료하기','popClose')}</div>`},
+ oos:{dim:1920,h:()=>`${X}<h2>안내</h2><div class="c msg" style="top:420px">이번 테스트에서는<br>사용할 수 없는 메뉴예요.</div><div class="bt">${B('확인했어요','popClose')}</div>`},
+ mileNA:{dim:1920,h:()=>`${X}<h2>마일리지 안내</h2><div class="c msg" style="top:380px">이번 테스트에서는 마일리지 결제를<br>사용할 수 없어요.<br>다른 결제 수단을 골라주세요.</div><div class="bt">${B('확인했어요','mileBack')}</div>`},
+ stopTerms:{dim:1680,h:()=>`${X}<h2 style="top:200px">약관 동의를 그만두시겠어요?</h2><div class="c msg" style="top:317px">필수 약관에 동의하지 않으면<br>이용할 수 없어 처음 화면으로 돌아가요.</div><div class="bt">${B('네, 그만둘게요','home','s')}${B('다시 볼게요','popClose')}</div>`}
 };
 
 /* ───────── 렌더 ───────── */
-function render(){const tl=document.getElementById('tlist'),sy=tl?tl.scrollTop:0;$app.innerHTML=V[S.scr]()+(S.pop?`<div class="dim">${P[S.pop]()}</div>`:'');const t2=document.getElementById('tlist');if(t2)t2.scrollTop=sy;after()}
+function render(){const tl=document.getElementById('tlist'),sy=tl?tl.scrollTop:0;
+ const p=S.pop&&P[S.pop];$app.innerHTML=V[S.scr]()+(p?`<div class="dim" style="height:${p.dim}px"></div><div class="pop">${p.h()}</div>`:'');
+ const t2=document.getElementById('tlist');if(t2)t2.scrollTop=sy;after()}
 function after(){
- if(S.scr==='assign'&&!timers.length){let k=0;const s=()=>{const el=document.querySelectorAll('#shuf .s');el.forEach((e,i)=>e.classList.toggle('on',i===k%3));k++};s();timers.push(setInterval(s,260));timers.push(setTimeout(()=>{Object.assign(S,{type:QUICK.type,room:QUICK.room,quick:true});go('confirm')},2600))}
+ if(S.scr==='assign'&&!timers.length){let k=0;timers.push(setInterval(()=>{k++;const e=document.getElementById('shuf');if(e)e.src=TYPES[k%3].img},260));timers.push(setTimeout(()=>{Object.assign(S,{type:QUICK.type,room:QUICK.room,quick:true});go('confirm')},2600))}
  if(S.scr==='idScan'&&!timers.length){S.pct=0;timers.push(setInterval(()=>{S.pct=Math.min(100,S.pct+4);const b=document.getElementById('pbar'),p=document.getElementById('pct');if(b)b.style.width=S.pct+'%';if(p)p.textContent=S.pct;if(S.pct>=100){clearT();go('idOk',{noBack:true})}},110))}
  if(S.scr==='cardProc'&&!timers.length&&!S.pop)timers.push(setTimeout(()=>{if(total()>SIGN_OVER){S.signed=false;pop('sign')}else go('cardDone',{noBack:true})},2400));
  if(S.scr==='end'&&!timers.length)timers.push(setInterval(()=>{S.cd--;const c=document.getElementById('cd');if(c)c.textContent=S.cd;if(S.cd<=0)home()},1000));
@@ -366,7 +407,8 @@ $stage.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)r
 let lp;$stage.addEventListener('pointerdown',e=>{if(!e.target.closest('[data-reset]'))return;lp=setTimeout(home,1000)});
 ['pointerup','pointercancel','pointerleave'].forEach(t=>$stage.addEventListener(t,()=>clearTimeout(lp)));
 
-function fit(){const s=Math.min(innerWidth/1080,innerHeight/1546);$stage.style.transform=`translate(-50%,-50%) scale(${s})`}
+/* 1080×1920 프레임을 화면에 맞춰 축소 (아이패드 세로: 양옆에 흰 여백) */
+function fit(){const s=Math.min(innerWidth/1080,innerHeight/1920);$stage.style.transform=`translate(-50%,-50%) scale(${s})`}
 addEventListener('resize',fit);fit();
 render();
 }
