@@ -405,20 +405,21 @@ const A={
  toScan:()=>go('idScan'),
  scanCancel:()=>{clearT();log('scanCancel');S.scr='idPrep';render()},
  staff:()=>{clearT();log('staff');modal('staff')},
- idNext:()=>S.adultDone<S.guests?go('idPrep'):go('car'),
+ idNext:()=>S.adultDone<S.guests?go('idPrep'):enterPay(),
  key:e=>{const n=e.dataset.n,f=S.scr==='car'?'car':'phone',max=f==='car'?4:8;if(n==='C')S[f]='';else if(n==='B')S[f]=S[f].slice(0,-1);else if(S[f].length<max)S[f]+=n;render()},
  carSkip:()=>{S.car='';go('phone')}, carNext:()=>go('phone'),
- phSkip:()=>{S.phone='';enterPay()}, phNext:()=>enterPay(),
+ phSkip:()=>{S.phone='';toKey()}, phNext:()=>toKey(),   /* 주차·연락처는 결제 완료 뒤 → 키 발급 */
  insert:()=>{log('insert');if(!cardFailed){cardFailed=true;go('cardFail');return}if(price().card>SIGN_OVER){S.signed=false;S.signOpen=true;render()}else go('cardDone')},
  sigClear:()=>{S.signed=false;render()},
  sigOk:()=>{log('signed');go('cardDone')},
  vanCancel:()=>{log('vanCancel');cardFailed=true;go('cardFail')},
  failCancel:()=>{log('failCancel');home()},
  retry:()=>go('cardPay'),
- doneNext:()=>{S.keyPct=0;S.cd=RETURN_SEC;go('keyLoad')},
+ doneNext:()=>{S.car='';S.phone='';go('car')},
  receipt:()=>{log('receipt');toast('영수증이 출력되었습니다')}
 };
 function enterPay(){go('cardPay');if(sess&&sess.task===2)goal()}
+function toKey(){S.keyPct=0;S.cd=RETURN_SEC;go('keyLoad')}
 
 $stage.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const f=A[b.dataset.a];if(f)f(b)});
 
