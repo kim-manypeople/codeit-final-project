@@ -215,6 +215,7 @@ const RETURN_SEC=10 /*키 발급 후 첫 화면 복귀*/, PERSON_FEE=10000, NIGH
 /* ───────── 상태 ───────── */
 const $app=document.getElementById('app'), $stage=document.getElementById('stage');
 let S, stack=[], timers=[], sess=null;
+let cardFailed=false;   /* UT용: 카드 결제는 첫 시도에 한 번 실패하고, 재시도하면 성공 */
 function fresh(){S={scr:'main',tab:0,idx:{},type:null,room:null,people:2,nights:1,ext:0,path:'',guests:2,adultDone:0,car:'',phone:'',signed:false,modal:null,signOpen:false,cd:RETURN_SEC,keyPct:0,terms:[false,false]}}
 fresh();
 const won=n=>n.toLocaleString('ko-KR');
@@ -367,7 +368,7 @@ function after(){
    $stage.querySelector('.arr.l').classList.toggle('hide',n===0);$stage.querySelector('.arr.r').classList.toggle('hide',n>=t.rooms.length-1);log('swipe',t.rooms[n])}},{passive:true})}
  if(S.scr==='idScan'&&!S.modal)timers.push(setTimeout(()=>{S.adultDone++;go('idOk')},2600));
  if(S.scr==='keyLoad'){timers.push(setInterval(()=>{S.keyPct=Math.min(100,S.keyPct+5);const b=document.getElementById('kbar');if(b)b.style.width=S.keyPct+'%';if(S.keyPct>=100){clearT();go('keyDone')}},110))}
- if(S.scr==='keyDone'&&!timers.length){timers.push(setInterval(()=>{S.cd--;const c=document.getElementById('cd');if(c)c.textContent=S.cd;if(S.cd<=0){clearT();fresh();stack=[];render()}},1000))}
+ if(S.scr==='keyDone'&&!timers.length){timers.push(setInterval(()=>{S.cd--;const c=document.getElementById('cd');if(c)c.textContent=S.cd;if(S.cd<=0){clearT();cardFailed=false;fresh();stack=[];render()}},1000))}
  if(S.signOpen)initSig();
 }
 function initSig(){const c=document.getElementById('sig'),x=c.getContext('2d');x.lineWidth=6;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#111';let d=false;
@@ -408,10 +409,10 @@ const A={
  key:e=>{const n=e.dataset.n,f=S.scr==='car'?'car':'phone',max=f==='car'?4:8;if(n==='C')S[f]='';else if(n==='B')S[f]=S[f].slice(0,-1);else if(S[f].length<max)S[f]+=n;render()},
  carSkip:()=>{S.car='';go('phone')}, carNext:()=>go('phone'),
  phSkip:()=>{S.phone='';enterPay()}, phNext:()=>enterPay(),
- insert:()=>{log('insert');if(price().card>SIGN_OVER){S.signed=false;S.signOpen=true;render()}else go('cardDone')},
+ insert:()=>{log('insert');if(!cardFailed){cardFailed=true;go('cardFail');return}if(price().card>SIGN_OVER){S.signed=false;S.signOpen=true;render()}else go('cardDone')},
  sigClear:()=>{S.signed=false;render()},
  sigOk:()=>{log('signed');go('cardDone')},
- vanCancel:()=>{log('vanCancel');go('cardFail')},
+ vanCancel:()=>{log('vanCancel');cardFailed=true;go('cardFail')},
  failCancel:()=>{log('failCancel');home()},
  retry:()=>go('cardPay'),
  doneNext:()=>{S.keyPct=0;S.cd=RETURN_SEC;go('keyLoad')},
@@ -422,7 +423,7 @@ function enterPay(){go('cardPay');if(sess&&sess.task===2)goal()}
 $stage.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const f=A[b.dataset.a];if(f)f(b)});
 
 /* 시계 1초 길게 누르기 → 첫 화면으로 초기화 (진행자용 숨은 기능) */
-let lp;$stage.addEventListener('pointerdown',e=>{if(!e.target.closest('[data-clock]'))return;lp=setTimeout(()=>{clearT();fresh();stack=[];render()},1000)});
+let lp;$stage.addEventListener('pointerdown',e=>{if(!e.target.closest('[data-clock]'))return;lp=setTimeout(()=>{clearT();cardFailed=false;fresh();stack=[];render()},1000)});
 ['pointerup','pointercancel','pointerleave'].forEach(t=>$stage.addEventListener(t,()=>clearTimeout(lp)));
 setInterval(()=>document.querySelectorAll('[data-clock]').forEach(c=>c.textContent=clock()),5000);
 
