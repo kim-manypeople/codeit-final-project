@@ -607,7 +607,7 @@ const A={
  term:(d,el)=>{const i=+el.dataset.i;S.terms[i]=!S.terms[i];paint(false)},
  'terms-all':()=>{S.terms=[true,true];paint(false);noticeModal()},
  'terms-no':()=>pop({title:'약관 동의를 그만할까요?',text:'약관에 동의해야 다음 단계로 넘어갈 수 있어요. 처음 화면으로 가면 고른 내용이 모두 사라져요.',btns:`<button class="btn sec" data-a="home">처음 화면으로</button><button class="btn pri" data-a="close">돌아가기</button>`,top:640}),
- 'notice-ok':()=>{S.guests=Math.min(S.people,MAX_PEOPLE);show('guests')},
+ 'notice-ok':()=>{S.guests=Math.min(S.people,MAX_PEOPLE);S.k=1;S.ok=0;S.approved=false;show('idPrep')}, // 이용 인원을 앞에서 물었으므로 투숙 인원 화면은 건너뜀
  'notice-no':()=>pop({title:'성인 인증을 그만할까요?',text:'안내 문구에 동의해야 이용할 수 있어요. 그만하면 처음 화면으로 돌아가요.',btns:`<button class="btn sec" data-a="home">처음 화면으로</button><button class="btn pri" data-a="notice-back">돌아가기</button>`,top:640}),
  'notice-back':()=>noticeModal(),
  guests:d=>{S.guests=Math.min(MAX_PEOPLE,Math.max(1,S.guests+d));paint(false)},
