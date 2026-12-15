@@ -2,7 +2,9 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="키오스크 UT">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>파라다이스 모텔 키오스크 · TO-BE 프로토타입</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -20,7 +22,7 @@
 html,body{height:100%;background:#1b1d21;overflow:hidden}
 body{font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--t-def);-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;background:#fff;transform-origin:center center;overflow:hidden}
+#stage{--H:1546px;position:absolute;left:50%;top:50%;width:1080px;height:var(--H);background:#fff;transform-origin:center center;overflow:hidden}
 #screen{position:absolute;inset:0}
 #screen.enter{animation:enter .22s ease-out}
 @keyframes enter{from{opacity:.0}to{opacity:1}}
@@ -33,20 +35,20 @@ svg{display:block;flex:none}
 .hdr .lang{display:flex;gap:8px;align-items:center}
 
 /* 제목·보조문 */
-.title{position:absolute;left:60px;top:276px;font-size:64px;font-weight:700;line-height:96px;color:var(--t-def);white-space:nowrap}
+.title{position:absolute;left:60px;top:170px;font-size:64px;font-weight:700;line-height:96px;color:var(--t-def);white-space:nowrap}
 .title.h90{line-height:90px}
 .sub{font-size:34px;font-weight:500;line-height:50px;color:var(--t-sub);width:960px}
 
 /* 푸터 */
-.ftr{position:absolute;left:0;top:1716px;width:1080px;height:204px;padding:24px 60px 0;display:flex;justify-content:space-between;align-items:flex-start;z-index:30;background:#fff}
+.ftr{position:absolute;left:0;bottom:0;width:1080px;height:180px;padding:24px 60px 0;display:flex;justify-content:space-between;align-items:flex-start;z-index:30;background:#fff}
 .ftr .grp{display:flex;gap:36px}
 .nav{width:230px;height:118px;border-radius:24px;background:var(--p-bright);display:flex;gap:8px;align-items:center;justify-content:center;font-size:32px;font-weight:500;line-height:1.38;color:var(--t-def)}
 .staff{width:254px;height:118px;border-radius:100px;background:var(--bg-dark);display:flex;gap:8px;align-items:center;justify-content:center;font-size:32px;font-weight:600;line-height:1.38;color:#fff}
 
 /* 버튼 */
-.cta{position:absolute;left:258px;top:1452px;width:564px;height:142px;border-radius:24px;background:var(--p600);display:flex;gap:8px;align-items:center;justify-content:center;font-size:36px;font-weight:700;line-height:1.5;color:var(--p-inv)}
+.cta{position:absolute;left:258px;bottom:276px;width:564px;height:142px;border-radius:24px;background:var(--p600);display:flex;gap:8px;align-items:center;justify-content:center;font-size:36px;font-weight:700;line-height:1.5;color:var(--p-inv)}
 .cta:disabled,button.btn:disabled{background:var(--bg-dis);color:var(--t-bright);cursor:default}
-.row2{position:absolute;left:60px;top:1452px;width:960px;display:flex;gap:56px}
+.row2{position:absolute;left:60px;bottom:276px;width:960px;display:flex;gap:56px}
 .row2.g32{gap:32px}
 .btn{flex:1;height:142px;border-radius:24px;display:flex;gap:8px;align-items:center;justify-content:center;font-size:36px;font-weight:700;line-height:54px;white-space:nowrap}
 .btn.sec{background:var(--bg-bp);color:var(--t-def)}
@@ -68,7 +70,7 @@ button:not(:disabled):active{filter:brightness(.92)}
 .g-light{background:linear-gradient(180deg,#EDF0F2 20%,#CFD4D9);color:var(--t-sub)}
 
 /* 큰 선택 카드 */
-.choice{position:absolute;top:660px;width:452px;height:624px;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;color:#fff}
+.choice{position:absolute;top:420px;width:452px;height:600px;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;color:#fff}
 .choice .t{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:64px;font-weight:700;line-height:1.38}
 .choice .d{font-size:36px;font-weight:600;line-height:1.38}
 
@@ -84,19 +86,19 @@ button:not(:disabled):active{filter:brightness(.92)}
 .val i{font-style:normal;font-size:64px;line-height:1.38}
 
 /* 오류 배너 */
-.err{position:absolute;left:50%;transform:translateX(-50%);top:1332px;display:flex;gap:24px;align-items:center;background:var(--red50);border-radius:24px;padding:12px 16px;white-space:nowrap}
+.err{position:absolute;left:50%;transform:translateX(-50%);bottom:446px;display:flex;gap:24px;align-items:center;background:var(--red50);border-radius:24px;padding:12px 16px;white-space:nowrap}
 .err .m{display:flex;gap:10px;align-items:center;font-size:34px;font-weight:700;line-height:48px;color:var(--red)}
 .err .a{display:flex;gap:4px;align-items:center;background:var(--red);border-radius:24px;padding:10px 24px;font-size:34px;font-weight:700;line-height:48px;color:var(--red50)}
 
 /* 방 종류 */
-.chips{position:absolute;left:60px;top:444px;width:960px;display:flex;flex-wrap:wrap;gap:12px}
+.chips{position:absolute;left:60px;top:300px;width:960px;display:flex;flex-wrap:wrap;gap:12px}
 .chip{height:84px;padding:10px 38px;border-radius:999px;border:3px solid var(--ol);font-size:32px;font-weight:600;line-height:1.5;color:var(--t-sub);white-space:nowrap}
 .chip.on{background:var(--p600);border-color:var(--p600);color:var(--bg-bright);font-weight:700}
-.rooms{position:absolute;left:60px;top:660px;width:960px;display:flex;gap:56px}
-.room{position:relative;width:452px;height:640px;border-radius:24px;overflow:hidden;border:1px solid var(--ol-dim);background:var(--bg-bright);text-align:left;display:flex;flex-direction:column;touch-action:pan-y}
-.room .ph{position:relative;height:373px;flex:none;background:#ddd center/cover no-repeat}
+.rooms{position:absolute;left:60px;top:516px;bottom:450px;width:960px;display:flex;gap:56px}
+.room{position:relative;width:452px;height:100%;border-radius:24px;overflow:hidden;border:1px solid var(--ol-dim);background:var(--bg-bright);text-align:left;display:flex;flex-direction:column;touch-action:pan-y}
+.room .ph{position:relative;flex:1;min-height:0;background:#ddd center/cover no-repeat}
 .room .badge{position:absolute;right:0;top:0;display:flex;gap:4px;align-items:center;padding:12px 24px;border-radius:0 24px 0 24px;background:var(--bg-bp);font-size:30px;font-weight:700;line-height:1.4;color:var(--t-bright);min-width:180px;justify-content:center}
-.room .body{position:relative;flex:1;padding:20px 32px 44px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.room .body{position:relative;flex:none;height:240px;padding:20px 32px 44px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
 .room .nm{font-size:34px;font-weight:700;line-height:1.2;color:#35393E}
 .room .pr{font-size:56px;font-weight:700;line-height:1.15;color:#35393E}
 .room .tags{display:flex;gap:8px;margin-top:14px}
@@ -122,10 +124,10 @@ button:not(:disabled):active{filter:brightness(.92)}
 .empty{position:absolute;left:0;width:1080px;text-align:center;font-size:36px;font-weight:600;line-height:56px;color:var(--t-sub)}
 
 /* 금액 요약 카드 */
-.sum{position:absolute;left:160px;top:452px;width:760px;border:2px solid var(--ol-dim);border-radius:24px;background:var(--bg-bright);overflow:hidden}
-.sum .ph{height:353px;background:center/cover no-repeat;position:relative}
+.sum{position:absolute;left:160px;top:300px;bottom:450px;display:flex;flex-direction:column;width:760px;border:2px solid var(--ol-dim);border-radius:24px;background:var(--bg-bright);overflow:hidden}
+.sum .ph{flex:1;min-height:0;background:center/cover no-repeat;position:relative}
 .sum .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 46%,rgba(0,0,0,.5) 82%)}
-.sum .bd{padding:40px 36px 36px;display:flex;flex-direction:column;gap:34px}
+.sum .bd{flex:none;padding:32px 36px 32px;display:flex;flex-direction:column;gap:34px}
 .sum .nm{padding:0 8px;font-size:42px;font-weight:700;line-height:1.6}
 .sum .no{padding:0 8px;margin-top:-48px;font-size:64px;font-weight:700;line-height:90px;color:var(--p600)}
 .sum .rows{padding:0 8px;display:flex;flex-direction:column;gap:12px}
@@ -147,6 +149,18 @@ button:not(:disabled):active{filter:brightness(.92)}
 .agree.on .cb{background:var(--p600);border-color:var(--p600);color:#fff}
 .agree.on{color:var(--p600)}
 .terms .b{background:#fff;border-radius:16px;padding:24px;font-size:28px;font-weight:500;line-height:44px;color:var(--t-sub)}
+
+/* 남은 높이를 채우는 영역 (아이패드 비율) */
+.content.fill{bottom:450px}
+.content.fill .illu{flex:1;min-height:0;height:auto !important}
+.content.tight{gap:20px}
+.illu.cmp{gap:10px;padding:14px 0}.illu.cmp .card{width:210px;height:134px;padding:20px 0 0 20px;gap:14px;border-radius:16px}.illu.cmp .card .ic{width:42px;height:32px}.illu.cmp .card i{width:126px}
+.illu.cmp .chev svg,.illu.cmp>span>svg{width:44px;height:44px}.illu.cmp .reader{height:64px}.illu.cmp .cap{line-height:36px}
+.content.keyp{bottom:450px;gap:20px}.content.keyp .keys{flex:1;min-height:0;grid-auto-rows:1fr}.content.keyp .key{height:auto}.content.keyp .slot{height:130px}
+.content.keyp .phone{padding:12px 0 8px}
+
+.short .illu>*{zoom:.86}.short .content.keyp{gap:14px}.short .content.keyp .slot{height:110px}.short .content.keyp .sub{font-size:30px;line-height:44px}
+.short .doneblk svg{width:150px;height:150px}
 
 /* 안내 박스 */
 .notice{position:absolute;left:60px;top:1148px;width:960px;background:var(--yellow100);border-radius:24px;padding:24px 28px;display:flex;gap:16px;align-items:center;font-size:32px;font-weight:700;line-height:48px;color:var(--t-def)}
@@ -189,7 +203,7 @@ button:not(:disabled):active{filter:brightness(.92)}
 .chev.up{animation-name:bobup}@keyframes bobup{50%{transform:translateY(-8px)}}
 
 /* 진행률 */
-.doneblk{width:100%;padding-top:100px;display:flex;flex-direction:column;align-items:center;gap:24px}
+.doneblk{width:100%;flex:1;justify-content:center;display:flex;flex-direction:column;align-items:center;gap:24px}
 .doneblk h3{font-size:48px;font-weight:700;line-height:68px}
 .prog{width:100%;padding-top:40px;display:flex;flex-direction:column;gap:16px}
 .prog .lb{display:flex;justify-content:space-between;font-size:32px;line-height:46px}
@@ -211,19 +225,19 @@ button:not(:disabled):active{filter:brightness(.92)}
 .steps .st.fin .d{background:var(--p-bright);color:var(--p600)} .steps .st.fin p{color:var(--p600)}
 .steps .cn{flex:1;padding-top:30px}.steps .cn i{display:block;height:4px;border-radius:2px;background:var(--bg-dis)}
 .steps .cn.on i{background:var(--p600)}
-.van{position:absolute;left:190px;top:1500px;width:700px;height:96px;background:#fff;border:4px solid #2B8AE6;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:500;line-height:44px}
-.vancap{position:absolute;left:190px;top:1608px;font-size:24px;font-weight:500;line-height:36px;color:var(--t-bright)}
-.sign{position:relative;width:960px;height:520px;background:#fff;border:3px dashed var(--ol);border-radius:24px;overflow:hidden;touch-action:none}
-.sign .ph{position:absolute;left:0;right:0;top:200px;text-align:center;font-size:36px;font-weight:500;line-height:52px;color:var(--t-bright);pointer-events:none}
-.sign .x{position:absolute;left:80px;top:340px;font-size:36px;color:var(--t-bright);pointer-events:none}
-.sign .base{position:absolute;left:80px;right:80px;top:400px;height:2px;background:var(--ol);pointer-events:none}
-.sign canvas{position:absolute;inset:0}
+.van{position:absolute;left:190px;bottom:244px;width:700px;height:96px;background:#fff;border:4px solid #2B8AE6;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:500;line-height:44px}
+.vancap{position:absolute;left:190px;bottom:200px;font-size:24px;font-weight:500;line-height:36px;color:var(--t-bright)}
+.sign{position:relative;width:960px;flex:1;min-height:0;background:#fff;border:3px dashed var(--ol);border-radius:24px;overflow:hidden;touch-action:none}
+.sign .ph{position:absolute;left:0;right:0;top:38%;text-align:center;font-size:36px;font-weight:500;line-height:52px;color:var(--t-bright);pointer-events:none}
+.sign .x{position:absolute;left:80px;bottom:84px;font-size:36px;color:var(--t-bright);pointer-events:none}
+.sign .base{position:absolute;left:80px;right:80px;bottom:80px;height:2px;background:var(--ol);pointer-events:none}
+.sign canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 
 /* 결제 수단 */
-.paytot{position:absolute;left:60px;top:520px;width:960px;height:137px;border-bottom:3px solid var(--ol);display:flex;justify-content:space-between;align-items:center;padding:24px 36px;font-weight:700;line-height:1.6;white-space:nowrap}
+.paytot{position:absolute;left:60px;top:300px;width:960px;height:137px;border-bottom:3px solid var(--ol);display:flex;justify-content:space-between;align-items:center;padding:24px 36px;font-weight:700;line-height:1.6;white-space:nowrap}
 .paytot span{font-size:36px}.paytot b{font-size:54px;color:var(--p600)}
-.pm{position:absolute;top:760px;width:452px;height:660px;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:64px;font-weight:700;line-height:1.38;color:var(--bg-bright)}
-.mile{position:absolute;left:60px;top:1452px;width:960px;height:142px;border-radius:24px;background:var(--bg-bp);display:flex;gap:4px;align-items:center;justify-content:center;font-size:36px;font-weight:700;line-height:1.3;color:var(--t-def)}
+.pm{position:absolute;top:480px;bottom:450px;width:452px;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:64px;font-weight:700;line-height:1.38;color:var(--bg-bright)}
+.mile{position:absolute;left:60px;bottom:276px;width:960px;height:142px;border-radius:24px;background:var(--bg-bp);display:flex;gap:4px;align-items:center;justify-content:center;font-size:36px;font-weight:700;line-height:1.3;color:var(--t-def)}
 
 /* 키패드 */
 .slots{display:flex;gap:24px}
@@ -241,13 +255,13 @@ button:not(:disabled):active{filter:brightness(.92)}
 .phone em{font-style:normal;color:var(--t-bright)}
 
 /* 결제 완료 카드 */
-.done{position:absolute;left:160px;top:540px;width:760px;border:2px solid var(--ol);border-radius:24px;overflow:hidden}
-.done .ph{position:relative;height:395px;background:center/cover no-repeat}
+.done{position:absolute;left:160px;top:390px;bottom:450px;display:flex;flex-direction:column;width:760px;border:2px solid var(--ol);border-radius:24px;overflow:hidden}
+.done .ph{position:relative;flex:1;min-height:0;background:center/cover no-repeat}
 .done .ph::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.6);z-index:1}
-.done .ov{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;padding-top:112px;color:var(--p-inv)}
+.done .ov{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--p-inv)}
 .done .ov p{display:flex;gap:4px;align-items:center;font-size:36px;font-weight:700;line-height:1.6;color:var(--p-bright)}
 .done .ov b{font-size:124px;font-weight:600;line-height:174px;margin-top:-22px}
-.done .bd{background:var(--bg-bright);padding:36px;display:flex;flex-direction:column;gap:16px}
+.done .bd{flex:none;background:var(--bg-bright);padding:32px 36px;display:flex;flex-direction:column;gap:8px}
 .done .r{display:flex;justify-content:space-between;align-items:center;min-height:60px;line-height:1.4;white-space:nowrap}
 .done .r span{font-size:30px;font-weight:600;color:var(--t-sub)}
 .done .r b{font-size:40px;font-weight:700}
@@ -256,8 +270,10 @@ button:not(:disabled):active{filter:brightness(.92)}
 /* 모달 */
 #overlay{position:absolute;inset:0;pointer-events:none;z-index:40}
 #overlay.show{pointer-events:auto}
-.dim{position:absolute;left:0;top:0;width:1080px;height:1716px;background:rgba(0,0,0,.7)}
-.pop{position:absolute;left:170px;width:740px;background:var(--bg-bright);border-radius:24px;padding:72px 48px 48px;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
+.dim{position:absolute;left:0;top:0;width:1080px;height:calc(var(--H) - 180px);background:rgba(0,0,0,.7)}
+.mwrap{position:absolute;left:0;top:0;width:1080px;height:calc(var(--H) - 180px);display:flex;align-items:center;justify-content:center;pointer-events:none}
+.mwrap>*{pointer-events:auto}
+.pop{position:relative;width:740px;background:var(--bg-bright);border-radius:24px;padding:72px 48px 48px;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
 .pop h2{width:644px;font-size:48px;font-weight:700;line-height:68px}
 .pop .tx{width:644px;font-size:32px;font-weight:500;line-height:46px;color:var(--t-sub)}
 .pop .box{width:100%;height:360px;background:#fff;border:2px solid var(--ol);border-radius:16px;padding:28px;font-size:28px;font-weight:500;line-height:44px;color:var(--t-sub);text-align:left;overflow:auto}
@@ -265,7 +281,7 @@ button:not(:disabled):active{filter:brightness(.92)}
 .pop .bts .btn{height:120px}
 .pop .timer{font-size:96px;font-weight:700;line-height:130px;color:var(--p600);font-variant-numeric:tabular-nums}
 .pop .sm{font-size:28px;font-weight:500;line-height:42px;color:var(--t-bright)}
-.callpop{position:absolute;left:170px;top:609px;width:740px;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.callpop{position:relative;width:740px;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
 .callpop .cl{display:flex;align-items:center;font-size:34px;font-weight:700;line-height:48px;color:#fff}
 .callpop .body{position:relative;width:740px;height:552px;background:var(--bg-bright);border-radius:24px}
 .callpop .info{position:absolute;left:0;right:0;top:74px;display:flex;flex-direction:column;align-items:center;gap:20px;color:var(--t-def)}
@@ -273,10 +289,10 @@ button:not(:disabled):active{filter:brightness(.92)}
 .callpop .info p{font-size:32px;font-weight:600;line-height:56px;font-variant-numeric:tabular-nums}
 .callpop .cancel{position:absolute;left:86px;top:383px;width:568px;height:120px;border-radius:16px;background:var(--bg-dark);display:flex;gap:4px;align-items:center;justify-content:center;font-size:36px;font-weight:700;color:#fff}
 .ring{animation:ring 1s ease-in-out infinite}@keyframes ring{0%,100%{transform:rotate(0)}20%{transform:rotate(-10deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}}
-.toast{position:absolute;left:50%;top:1600px;transform:translateX(-50%);background:rgba(36,42,48,.92);color:#fff;border-radius:999px;padding:24px 44px;font-size:32px;font-weight:600;white-space:nowrap;z-index:60;animation:enter .2s}
+.toast{position:absolute;left:50%;bottom:300px;transform:translateX(-50%);background:rgba(36,42,48,.92);color:#fff;border-radius:999px;padding:24px 44px;font-size:32px;font-weight:600;white-space:nowrap;z-index:60;animation:enter .2s}
 
 /* 진행자용 기록 */
-.log{position:absolute;left:90px;top:200px;width:900px;max-height:1400px;background:#fff;border-radius:24px;padding:48px;overflow:auto;font-size:26px;line-height:40px;text-align:left}
+.log{position:relative;width:900px;max-height:1200px;background:#fff;border-radius:24px;padding:48px;overflow:auto;font-size:26px;line-height:40px;text-align:left}
 .log h2{font-size:40px;margin-bottom:16px}
 .log table{width:100%;border-collapse:collapse}
 .log td{padding:6px 8px;border-bottom:1px solid var(--bg-dis)}
@@ -409,13 +425,13 @@ function gifSrc(){if(!gifBlob)return 'img/assigning.gif?'+Date.now();if(gifUrl)U
 /* ---------- 화면 ---------- */
 const V={
 home:()=>`${hdr()}<h1 class="title h90">안녕하세요.<br>파라다이스 모텔입니다.</h1>
- <button data-press class="menu g-purple" style="top:708px" data-a="start"><span class="t">${ic2('start','startF',60)}이용 시작</span><span class="d">자고 가거나, 쉬고 가기</span></button>
- <button data-press class="menu g-dark" style="top:972px" data-a="na"><span class="t">${ic('checkout',60)}체크아웃</span><span class="d">키 반납, 퇴실하기</span></button>
- <button data-press class="menu g-light" style="top:1236px" data-a="na"><span class="t">${ic('lookup',60)}객실번호 조회</span></button>
+ <button data-press class="menu g-purple" style="top:480px" data-a="start"><span class="t">${ic2('start','startF',60)}이용 시작</span><span class="d">자고 가거나, 쉬고 가기</span></button>
+ <button data-press class="menu g-dark" style="top:744px" data-a="na"><span class="t">${ic('checkout',60)}체크아웃</span><span class="d">키 반납, 퇴실하기</span></button>
+ <button data-press class="menu g-light" style="top:1008px" data-a="na"><span class="t">${ic('lookup',60)}객실번호 조회</span></button>
  ${ftr(false)}`,
 
 people:()=>{const over=S.people>MAX_PEOPLE;return `${hdr()}${title('몇 명이 이용하시나요?','h90')}
- ${stepper({top:783,icon:'person',label:'이용 인원',act:'people',v:S.people,min:1,unit:'명',plusDis:over})}
+ ${stepper({top:540,icon:'person',label:'이용 인원',act:'people',v:S.people,min:1,unit:'명',plusDis:over})}
  ${over?errBanner('이용 가능 인원 초과, 직원 연결 문의'):''}
  ${cta('다음','next-people',over)}${ftr()}`},
 
@@ -428,25 +444,25 @@ stay:()=>`${hdr()}${title('얼마나 머무르세요?','h90')}
  <button data-press class="choice g-dark" style="left:568px" data-a="pick" data-v="rest"><span class="t">${ic2('clock','clockF',64)}대실</span><span class="d">쉬었다 가기</span></button>${ftr()}`,
 
 nights:()=>{const over=S.nights>MAX_NIGHTS;return `${hdr()}${title('얼마나 머무르시나요?','h90')}
- ${stepper({top:783,icon:'cal',label:'이용 기간',act:'nights',v:S.nights,min:1,unit:'박',plusDis:over})}
+ ${stepper({top:540,icon:'cal',label:'이용 기간',act:'nights',v:S.nights,min:1,unit:'박',plusDis:over})}
  ${over?errBanner('이용 가능 기간 초과, 직원 연결 문의'):''}
  ${cta('다음','next-nights',over)}${ftr()}`},
 
 room:()=>{const list=ROOMS[S.chip];let body='';
- if(!list.length){body=`<img class="abs" src="img/noroom.jpg" alt="" style="left:349px;top:734px;width:382px;height:382px"><p class="empty" style="top:1188px">준비된 객실이 없어요.<br>다른 객실을 확인해주세요.</p>`}
+ if(!list.length){body=`<img class="abs" src="img/noroom.jpg" alt="" style="left:370px;top:540px;width:340px;height:340px"><p class="empty" style="top:910px">준비된 객실이 없어요.<br>다른 객실을 확인해주세요.</p>`}
  else body=`<div class="rooms">${list.map(roomCard).join('')}</div>`;
  return `${hdr()}${title('방 종류를 선택해주세요.','h90')}
  <div class="chips">${CHIPS.map(([k,l])=>`<button class="chip ${S.chip===k?'on':''}" data-a="chip" data-v="${k}">${l}</button>`).join('')}</div>
  ${body}${cta('다음','next-room',!list.some(r=>r.id===S.room))}${ftr()}`},
 
 late:()=>`${hdr()}${title('늦은 퇴실이 필요하세요?','h90')}
- ${stepper({top:785,icon:'alarm',label:'30분 단위',act:'late',v:S.late,min:0,unit:'분',plusDis:S.late>=MAX_LATE})}
- <div class="abs" style="left:183px;top:1260px;width:713px;height:108px;padding:10px 24px;border-radius:12px;background:var(--p-bright);display:flex;justify-content:space-between;align-items:center;font-weight:700;line-height:1.8;white-space:nowrap"><span style="font-size:36px">총 추가 금액</span><span style="font-size:50px;color:var(--p600)">${won(lateFee())}</span></div>
+ ${stepper({top:500,icon:'alarm',label:'30분 단위',act:'late',v:S.late,min:0,unit:'분',plusDis:S.late>=MAX_LATE})}
+ <div class="abs" style="left:183px;top:860px;width:713px;height:108px;padding:10px 24px;border-radius:12px;background:var(--p-bright);display:flex;justify-content:space-between;align-items:center;font-weight:700;line-height:1.8;white-space:nowrap"><span style="font-size:36px">총 추가 금액</span><span style="font-size:50px;color:var(--p600)">${won(lateFee())}</span></div>
  ${cta('다음','next-late')}${ftr()}`,
 
 assigning:()=>`${hdr()}${title('객실을 배정중이에요.','h90')}
- <img class="abs" src="${gifSrc()}" alt="" style="left:348px;top:732px;width:384px;height:384px">
- <p class="empty" style="top:1188px">결제 완료 화면에서<br>객실번호를 꼭 확인해주세요.</p>${ftr()}`,
+ <img class="abs" src="${gifSrc()}" alt="" style="left:348px;top:500px;width:384px;height:384px">
+ <p class="empty" style="top:940px">결제 완료 화면에서<br>객실번호를 꼭 확인해주세요.</p>${ftr()}`,
 
 summary:()=>{const r=room();let rows=`<div class="r"><span>기본 금액</span><b>${won2(r.price)}</b></div>`;
  if(S.nights>1)rows+=`<div class="r"><span>숙박 ${S.nights-1}일 추가</span><b>+ ${won2(r.price*(S.nights-1))}</b></div>`;
@@ -457,7 +473,7 @@ summary:()=>{const r=room();let rows=`<div class="r"><span>기본 금액</span><
  ${cta('다음','next-summary')}${ftr()}`},
 
 terms:()=>`${hdr()}${title('필수 약관에 동의해주세요.')}
- <div class="content" style="top:410px"><p class="sub">두 약관에 모두 동의해야 이용할 수 있어요.</p>
+ <div class="content" style="top:300px"><p class="sub">두 약관에 모두 동의해야 이용할 수 있어요.</p>
  ${[['숙박시설 이용 약관','제1조 (목적) 이 약관은 숙박시설 이용 조건과 절차, 이용자와 업소의 권리·의무를 정합니다.<br>제2조 (이용 시간) 숙박은 입실한 때부터 다음 날 퇴실 시각까지 이용할 수 있습니다.<br>제3조 (금지 행위) 객실 안 흡연과 미성년자 동반 입실은 금지됩니다.'],['미성년자 출입 통제에 대한 동의','청소년 보호법에 따라 19세 미만은 출입할 수 없습니다.<br>투숙객 모두 본인 신분증으로 성인 인증을 해야 하며, 이를 어겨 생기는 모든 책임은 투숙객에게 있습니다.']]
   .map(([n,b],i)=>`<div class="terms"><div class="h"><div class="n"><span class="req">필수</span>${n}</div><button class="agree ${S.terms[i]?'on':''}" data-a="term" data-i="${i}"><span class="cb">${ic('chk',36)}</span>동의</button></div><div class="b">${b}</div></div>`).join('')}</div>
  <div class="row2"><button class="btn sec" data-a="terms-no">동의하지 않아요</button><button class="btn pri" data-a="terms-all">모두 동의하기${ic('fwd',44)}</button></div>${ftr()}`,
@@ -469,23 +485,23 @@ guests:()=>`${hdr()}${title('몇 분이 투숙하시나요?')}
  ${cta('동의하고 다음','next-guests')}${ftr()}`,
 
 idPrep:()=>{const first=S.k===1;return `${hdr()}${first?title('신분증을 준비해주세요.'):title('다음 분의 신분증을<br>준비해주세요.')}
- <div class="content" style="top:${first?410:520}px">${first?'<p class="sub">투숙객 모두 본인 신분증으로 한 분씩 인증해요.</p>':''}
+ <div class="content fill" style="top:${first?300:390}px">${first?'<p class="sub">투숙객 모두 본인 신분증으로 한 분씩 인증해요.</p>':''}
  ${psteps(S.guests,S.k,S.ok)}
  ${first?'':`<div class="okbar">${ic('chkC',52,'#58D26C')}${S.k-1}번째 분 인증이 끝났어요. 신분증을 가져가주세요.</div>`}
- <div class="illu" style="height:${first?560:520}px">${idCard()}<p class="cap">${first?'':S.k+'번째 분의 '}신분증 앞면이 보이게 꺼내주세요</p></div></div>
+ <div class="illu">${idCard()}<p class="cap">${first?'':S.k+'번째 분의 '}신분증 앞면이 보이게 꺼내주세요</p></div></div>
  ${cta('다음','next-idprep')}${ftr()}`},
 
-idScan:()=>{const ok=S.scanOk;return `${hdr()}${title('신분증을 스캐너에<br>올려주세요.')}
- <div class="content" style="top:520px">${psteps(S.guests,S.k,S.ok)}
- <div class="illu" style="height:560px" data-a="scan">${idCard(ok)}
+idScan:()=>{const ok=S.scanOk;return `${hdr()}${title('신분증을 스캐너에 올려주세요.')}
+ <div class="content fill" style="top:300px">${psteps(S.guests,S.k,S.ok)}
+ <div class="illu" data-a="scan">${idCard(ok)}
   ${ok?ic('chkC',64,'#58D26C'):`<span class="chev">${ic('down',64,'#6644E3')}</span>`}
   <div class="reader" style="width:560px"><i style="width:460px;${ok?'background:#58D26C':''}"></i></div><p class="cap">키오스크 아래 신분증 스캐너</p></div>
  ${ok?`<div class="status" style="color:var(--t-def)">${ic('chkC',44,'#58D26C')}신분증을 확인했어요</div>`:`<div class="status"><span class="ldots"><i></i><i></i><i></i></span>신분증을 읽고 있어요</div>`}</div>
- <div class="row2 g32" style="top:1437px"><button class="btn sec" data-a="stop-verify">인증 그만하기</button><button class="btn sec" data-a="staff-approve">직원에게 승인 요청</button></div>${ftr()}`},
+ <div class="row2 g32"><button class="btn sec" data-a="stop-verify">인증 그만하기</button><button class="btn sec" data-a="staff-approve">직원에게 승인 요청</button></div>${ftr()}`},
 
 idDone:()=>{const n=S.guests,c=S.ok,all=c>=n;return `${hdr()}${title(all&&S.approved?'성인 인증이 끝났어요.':`${c}번째 분 인증이 끝났어요.`)}
- <div class="content" style="top:410px">${psteps(n,-1,c)}
- <div class="doneblk">${ic('chkBig',200,'#6644E3')}<h3>투숙 인원 ${n}명 중 ${c}명 인증 완료</h3>
+ <div class="content fill" style="top:300px">${psteps(n,-1,c)}
+ <div class="doneblk">${ic('chkBig',180,'#6644E3')}<h3>투숙 인원 ${n}명 중 ${c}명 인증 완료</h3>
  <div class="prog"><div class="lb"><span>진행률</span><b>${Math.round(c/n*100)}%</b></div><div class="tr"><i style="width:${c/n*100}%"></i></div></div>
  <p class="desc">신분증을 가져가시고, 다음 분이 인증을 이어가주세요.<br>남은 분이 없으면 결제로 넘어가요.</p></div></div>
  ${all?cta('다음','to-pay'):cta('다음 분 인증하기','next-person')}${ftr()}`},
@@ -497,31 +513,31 @@ payMethod:()=>`${hdr()}${title('결제 수단을 선택해주세요.','h90')}
  <button data-press class="mile" data-a="pay" data-v="mile">${ic2('tag','tagF',44,'#1F1F1F')}마일리지</button>${ftr()}`,
 
 cardIn:()=>`${hdr()}${title('결제가 진행중이에요.<br>서명 패드 동작 시 서명해주세요.')}
- <div class="content" style="top:520px">${totalRow()}${paySteps(1)}
- <div class="illu" style="height:480px" data-a="insert"><div class="card"><span class="ic"></span><i></i></div><span class="chev">${ic('down',64,'#6644E3')}</span><div class="reader" style="width:420px"><i style="width:320px"></i></div><p class="cap" style="font-size:28px">키오스크 오른쪽 카드 투입구</p></div>
+ <div class="content fill tight" style="top:390px;bottom:372px">${totalRow()}${paySteps(1)}
+ <div class="illu cmp" data-a="insert"><div class="card"><span class="ic"></span><i></i></div><span class="chev">${ic('down',64,'#6644E3')}</span><div class="reader" style="width:420px"><i style="width:320px"></i></div><p class="cap" style="font-size:28px">키오스크 오른쪽 카드 투입구</p></div>
  <div style="text-align:center"><p style="font-size:36px;font-weight:700;line-height:52px;color:var(--p600)">결제가 끝날 때까지 카드를 빼지 마세요</p><p style="font-size:32px;font-weight:500;line-height:46px;color:var(--t-sub)">5만 원이 넘으면 화면에 서명 칸이 열려요.</p></div></div>
  <button class="van" data-a="van">카드를 입력해 주세요 [취소 시 클릭]</button><p class="vancap">VAN 팝업 · 외부 결제 모듈 (누르면 결제 취소)</p>${ftr()}`,
 
 sign:()=>`${hdr()}${title('결제 금액을 확인하고<br>서명해주세요.')}
- <div class="content" style="top:520px">${totalRow()}${paySteps(2)}
- <div class="sign" id="sign"><p class="ph">여기에 손가락으로 서명해주세요</p><span class="x">✕</span><span class="base"></span><canvas width="954" height="514"></canvas></div></div>
+ <div class="content fill tight" style="top:390px">${totalRow()}${paySteps(2)}
+ <div class="sign" id="sign"><p class="ph">여기에 손가락으로 서명해주세요</p><span class="x">✕</span><span class="base"></span><canvas></canvas></div></div>
  <div class="row2"><button class="btn sec" data-a="sign-clear">다시 쓰기</button><button class="btn pri" data-a="sign-done" ${S.signed?'':'disabled'}>서명 완료</button></div>${ftr()}`,
 
 cardOut:()=>`${hdr()}${title('결제가 끝났어요.<br>카드를 빼주세요.')}
- <div class="content" style="top:520px">${totalRow()}${paySteps(3)}
- <div class="illu" style="height:480px"><div class="card"><span class="ic"></span><i></i></div><span class="chev up">${ic('up',64,'#6644E3')}</span><div class="reader" style="width:420px"><i style="width:320px"></i></div><p class="cap" style="font-size:28px">카드를 투입구에서 빼주세요</p></div>
+ <div class="content fill tight" style="top:390px">${totalRow()}${paySteps(3)}
+ <div class="illu cmp"><div class="card"><span class="ic"></span><i></i></div><span class="chev up">${ic('up',64,'#6644E3')}</span><div class="reader" style="width:420px"><i style="width:320px"></i></div><p class="cap" style="font-size:28px">카드를 투입구에서 빼주세요</p></div>
  <p class="desc" style="width:960px">카드를 뺀 뒤 [다음]을 눌러주세요.</p></div>
  ${cta('다음','next-cardout')}${ftr()}`,
 
 cardFail:()=>`${hdr()}${title('결제가 되지 않았어요.')}
- <div class="content" style="top:410px">${totalRow()}
+ <div class="content fill tight" style="top:300px">${totalRow()}
  <div class="ngbar">${ic('err',52,'#EC494F')}결제 중에 카드 결제가 취소되었어요</div>
- <div class="illu" style="height:480px;border:2px solid var(--red)"><div class="card" style="opacity:.5"><span class="ic"></span><i></i></div><span style="margin:-50px 0 -14px;position:relative;z-index:1">${ic('err',64,'#EC494F')}</span><div class="reader" style="width:420px"><i style="width:320px;background:var(--red)"></i></div><p class="cap" style="font-size:28px">키오스크 오른쪽 카드 투입구</p></div>
+ <div class="illu cmp" style="border:2px solid var(--red)"><div class="card" style="opacity:.5"><span class="ic"></span><i></i></div><span style="margin:-50px 0 -14px;position:relative;z-index:1">${ic('err',64,'#EC494F')}</span><div class="reader" style="width:420px"><i style="width:320px;background:var(--red)"></i></div><p class="cap" style="font-size:28px">키오스크 오른쪽 카드 투입구</p></div>
  <p class="desc" style="width:960px">카드를 투입구에서 뺀 뒤 다시 결제해주세요.</p></div>
  <div class="row2"><button class="btn sec" data-a="pay-cancel">결제 취소하기</button><button class="btn pri" data-a="pay-retry">다시 결제하기</button></div>${ftr()}`,
 
 car:()=>{const d=S.car;return `${hdr()}${title('주차하셨나요?')}
- <div class="content" style="top:400px;gap:28px">${infoSteps(1)}
+ <div class="content keyp" style="top:290px">${infoSteps(1)}
  <p class="sub">차량번호 뒤 4자리를 입력해주세요.<br>주차하지 않았다면 ‘주차 안 했어요’를 눌러주세요.</p>
  <div style="display:flex;flex-direction:column;gap:12px;align-items:center"><div class="slots">${[0,1,2,3].map(i=>`<div class="slot ${i<d.length?'v':i===d.length?'f':''}">${d[i]||''}</div>`).join('')}</div><p class="hint">예) 12가 3456 → 3456</p></div>
  ${keypad()}</div>
@@ -530,7 +546,7 @@ car:()=>{const d=S.car;return `${hdr()}${title('주차하셨나요?')}
 mileage:()=>{const p=S.phone,a=(p+'________').slice(0,8);
  const fmt=s=>s.split('').map(c=>c==='_'?'<em>_</em>':c).join('');
  return `${hdr()}${title('마일리지를 적립할까요?')}
- <div class="content" style="top:400px;gap:28px">${infoSteps(2)}
+ <div class="content keyp" style="top:290px">${infoSteps(2)}
  <p class="sub">휴대폰 번호를 입력하면 마일리지가 적립돼요.<br>적립한 마일리지는 다음 결제부터 쓸 수 있어요.</p>
  <div style="display:flex;flex-direction:column;gap:20px;align-items:center"><div class="phone">010 - ${fmt(a.slice(0,4))} - ${fmt(a.slice(4))}</div><p class="hint" style="font-size:28px">숫자만 눌러주세요. 010은 이미 입력되어 있어요.</p></div>
  ${keypad()}</div>
@@ -540,8 +556,8 @@ complete:()=>{const r=room();return `${hdr()}${title('호실과 결제 내역을
  <div class="done"><div class="ph" style="background-image:url('${r.img}')"><div class="ov"><p>${ic('chkC',36,'#ECEAFF')}결제 완료</p><b>${r.no}호</b></div></div>
  <div class="bd"><div class="r"><span>퇴실</span><b class="big">${checkout()}</b></div><div class="r"><span>인원</span><b>${S.guests}명</b></div>
  <div class="r"><span>옵션</span><b>${S.nights}박${S.late?' + 연장 '+lateTxt(S.late):''}</b></div><div class="r"><span>카드</span><b>${won(total())}</b></div></div></div>
- <div class="row2 g32" style="top:1440px"><button class="btn sec" data-a="receipt">영수증 발급${ic('receipt',44,'#1F1F1F')}</button><button class="btn sec" data-a="home">첫 화면으로 이동${ic('undo',44,'#1A2128')}</button></div>
- <p class="abs" id="count" style="left:0;width:1080px;text-align:center;top:1620px;font-size:36px;font-weight:600;line-height:1.4;color:var(--t-bright)">5초 후 홈으로 이동</p>${ftr()}`}
+ <div class="row2 g32"><button class="btn sec" data-a="receipt">영수증 발급${ic('receipt',44,'#1F1F1F')}</button><button class="btn sec" data-a="home">첫 화면으로 이동${ic('undo',44,'#1A2128')}</button></div>
+ <p class="abs" id="count" style="left:0;width:1080px;text-align:center;bottom:200px;font-size:36px;font-weight:600;line-height:1.4;color:var(--t-bright)">5초 후 홈으로 이동</p>${ftr()}`}
 };
 
 function roomCard(r){const on=S.room===r.id,pg=S.page[r.id]||0;
@@ -571,17 +587,17 @@ function scanDone(){if(cur!=='idScan'||S.scanOk)return;clearTimers();S.scanOk=tr
  later(()=>{S.ok=S.k;show('idDone')},1400)}
 
 /* ---------- 모달 ---------- */
-function openModal(html){modal=true;$ov.innerHTML=`<div class="dim" data-a="dim"></div>${html}`;$ov.classList.add('show')}
+function openModal(html){modal=true;$ov.innerHTML=`<div class="dim" data-a="dim"></div><div class="mwrap">${html}</div>`;$ov.classList.add('show')}
 function closeModal(){modal=null;$ov.innerHTML='';$ov.classList.remove('show');if(window._mt){window._mt.forEach(clearTimeout);window._mt.forEach(clearInterval)}window._mt=[]}
 const mt=(fn,ms,iv)=>{const t=iv?setInterval(fn,ms):setTimeout(fn,ms);window._mt.push(t);return t};
-function pop({title,text,box,btns,top}){openModal(`<div class="pop" style="top:${top||600}px"><h2>${title}</h2>${text?`<p class="tx">${text}</p>`:''}${box?`<div class="box">${box}</div>`:''}<div class="bts">${btns}</div></div>`)}
+function pop({title,text,box,btns,top}){openModal(`<div class="pop"><h2>${title}</h2>${text?`<p class="tx">${text}</p>`:''}${box?`<div class="box">${box}</div>`:''}<div class="bts">${btns}</div></div>`)}
 function staffCall(){log('modal','직원 연결');openModal(`<div class="callpop"><button class="cl" data-a="close">닫기${ic('x48',48,'#F5F6F8')}</button><div class="body"><div class="info" id="callinfo"><h2>직원에게 연결중...</h2><p>잠시만 기다려주세요.</p><span class="ring">${ic('phoneTalk',88,'#303A44')}</span></div><button class="cancel" data-a="close">취소${ic('x48',48,'#F5F6F8')}</button></div></div>`);
  mt(()=>{let s=0;const f=()=>{const i=document.getElementById('callinfo');if(i)i.innerHTML=`<h2>직원과 통화중...</h2><p>00:00:${String(s).padStart(2,'0')}</p>${ic('phoneTalk',88,'#303A44')}`};f();mt(()=>{s++;f()},1000,true)},2500)}
 function unavailable(msg){pop({title:'안내',text:msg||'이번 테스트에서는 사용할 수 없는 메뉴예요.',btns:`<button class="btn pri" data-a="close">확인</button>`,top:700})}
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.getElementById('stage').appendChild(d);setTimeout(()=>d.remove(),2200)}
 
 /* ---------- 서명 ---------- */
-function initSign(){const c=document.querySelector('#sign canvas');if(!c)return;const x=c.getContext('2d');x.lineWidth=7;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#242A30';
+function initSign(){const c=document.querySelector('#sign canvas');if(!c)return;c.width=c.offsetWidth;c.height=c.offsetHeight;const x=c.getContext('2d');x.lineWidth=7;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#242A30';
  let dn=false;const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
  c.onpointerdown=e=>{dn=true;c.setPointerCapture(e.pointerId);const[a,b]=pt(e);x.beginPath();x.moveTo(a,b);document.querySelector('#sign .ph').style.display='none'};
  c.onpointermove=e=>{if(!dn)return;const[a,b]=pt(e);x.lineTo(a,b);x.stroke();if(!S.signed){S.signed=true;const btn=document.querySelector('[data-a="sign-done"]');btn&&btn.removeAttribute('disabled')}};
@@ -671,7 +687,9 @@ A['log-clear']=()=>{localStorage.removeItem(LOGKEY);closeModal();toast('기록�
 
 /* 화면 맞춤 */
 const $st=document.getElementById('stage');
-function fit(){const s=Math.min(innerWidth/1080,innerHeight/1920);$st.style.transform=`translate(-50%,-50%) scale(${s})`}
+/* 아이패드 11인치(834×1194) 기준 1080×1546. 화면 비율에 맞춰 세로 길이를 늘려 여백 없이 채움 (사파리 주소창이 보일 때처럼 세로가 짧으면 그림·키패드를 조금 줄임, 최소 1420) */
+function fit(){const H=Math.max(1420,Math.round(1080*innerHeight/innerWidth));$st.style.setProperty('--H',H+'px');$st.classList.toggle('short',H<1500);
+ const s=Math.min(innerWidth/1080,innerHeight/H);$st.style.transform=`translate(-50%,-50%) scale(${s})`}
 addEventListener('resize',fit);fit();
 paint(true);log('screen','home');
 </script>
