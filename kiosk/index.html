@@ -54,6 +54,11 @@ svg{display:block;flex:none}
 .btn.dark{background:var(--bg-dark);color:#fff;border-radius:16px}
 button:not(:disabled):active{filter:brightness(.92)}
 
+/* 누름 상태: outlined → filled */
+.ico{display:flex}.ico .f{display:none}
+.pressed .ico .o{display:none}.pressed .ico .f{display:block}
+.choice.pressed,.pm.pressed{background:linear-gradient(180deg,#6644E3,#3927A6)}
+
 /* 홈 메뉴 */
 .menu{position:absolute;left:60px;width:960px;height:216px;border-radius:24px;display:flex;align-items:center;justify-content:space-between;padding:0 64px;color:var(--bg-bright)}
 .menu .t{display:flex;gap:8px;align-items:center;font-size:64px;font-weight:600;line-height:1.38}
@@ -91,15 +96,16 @@ button:not(:disabled):active{filter:brightness(.92)}
 .room{position:relative;width:452px;height:640px;border-radius:24px;overflow:hidden;border:1px solid var(--ol-dim);background:var(--bg-bright);text-align:left;display:flex;flex-direction:column;touch-action:pan-y}
 .room .ph{position:relative;height:373px;flex:none;background:#ddd center/cover no-repeat}
 .room .badge{position:absolute;right:0;top:0;display:flex;gap:4px;align-items:center;padding:12px 24px;border-radius:0 24px 0 24px;background:var(--bg-bp);font-size:30px;font-weight:700;line-height:1.4;color:var(--t-bright);min-width:180px;justify-content:center}
-.room .body{flex:1;padding:24px 32px;display:flex;flex-direction:column;justify-content:center;gap:24px}
+.room .body{position:relative;flex:1;padding:20px 32px 44px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
 .room .nm{font-size:34px;font-weight:700;line-height:1.2;color:#35393E}
 .room .pr{font-size:56px;font-weight:700;line-height:1.15;color:#35393E}
-.room .tags{display:flex;gap:8px;margin-top:16px}
+.room .tags{display:flex;gap:8px;margin-top:14px}
 .room .tag{padding:4px 12px;border-radius:999px;background:var(--ol);font-size:24px;font-weight:500;line-height:1.5;color:var(--t-sub);white-space:nowrap}
-.room .opt{display:flex;flex-direction:column;gap:8px;font-size:28px;line-height:1.45;color:#35393E}
+.room .opt{display:flex;flex-direction:column;gap:6px;font-size:26px;line-height:1.4;color:#35393E}
 .room .opt b{font-weight:700}
 .room .opt span{font-weight:500;padding-left:22px;display:block}
 .dots{display:flex;gap:8px;justify-content:center;align-items:center}
+.room .dots{position:absolute;left:0;right:0;bottom:20px}
 .dots i{display:block;width:10px;height:10px;border-radius:5px;background:var(--bg-dark)}
 .dots i.on{width:24px;background:var(--t-bright)}
 .room.on{border-color:var(--p600);background:var(--p600)}
@@ -282,6 +288,13 @@ button:not(:disabled):active{filter:brightness(.92)}
 <script>
 /* ---------- 아이콘 (Figma에서 내보낸 Material Symbols 경로) ---------- */
 const P={
+ moonF:[24,'M12.1 22C10.7 22 9.38667 21.7333 8.16 21.2C6.93333 20.6667 5.86667 19.9467 4.96 19.04C4.05333 18.1333 3.33333 17.0667 2.8 15.84C2.26667 14.6133 2 13.3 2 11.9C2 9.46667 2.77667 7.32 4.33 5.46C5.88333 3.6 7.85667 2.44667 10.25 2C9.95 3.64667 10.0433 5.26 10.53 6.84C11.0167 8.42 11.85 9.8 13.03 10.98C14.21 12.16 15.59 12.9933 17.17 13.48C18.75 13.9667 20.36 14.0567 22 13.75C21.5667 16.15 20.4167 18.1267 18.55 19.68C16.6833 21.2333 14.5333 22.0067 12.1 22Z'],
+ clockF:[24,'M15.3 16.7L16.7 15.3L13 11.6V7H11V12.4L15.3 16.7ZM12 22C10.6167 22 9.31667 21.7375 8.1 21.2125C6.88333 20.6875 5.825 19.975 4.925 19.075C4.025 18.175 3.3125 17.1167 2.7875 15.9C2.2625 14.6833 2 13.3833 2 12C2 10.6167 2.2625 9.31667 2.7875 8.1C3.3125 6.88333 4.025 5.825 4.925 4.925C5.825 4.025 6.88333 3.3125 8.1 2.7875C9.31667 2.2625 10.6167 2 12 2C13.3833 2 14.6833 2.2625 15.9 2.7875C17.1167 3.3125 18.175 4.025 19.075 4.925C19.975 5.825 20.6875 6.88333 21.2125 8.1C21.7375 9.31667 22 10.6167 22 12C22 13.3833 21.7375 14.6833 21.2125 15.9C20.6875 17.1167 19.975 18.175 19.075 19.075C18.175 19.975 17.1167 20.6875 15.9 21.2125C14.6833 21.7375 13.3833 22 12 22Z'],
+ startF:[24,'M10.6 16.6L17.65 9.55L16.25 8.15L10.6 13.8L7.75 10.95L6.35 12.35L10.6 16.6ZM12 22C10.62 22 9.32 21.7367 8.1 21.21C6.88667 20.6833 5.83 19.97 4.93 19.07C4.03 18.1767 3.31667 17.12 2.79 15.9C2.26333 14.68 2 13.38 2 12C2 10.6133 2.26333 9.31333 2.79 8.1C3.31667 6.88 4.03 5.82333 4.93 4.93C5.83 4.02333 6.88667 3.31 8.1 2.79C9.32 2.26333 10.62 2 12 2C13.38 2 14.68 2.26333 15.9 2.79C17.12 3.31667 18.1767 4.03 19.07 4.93C19.97 5.83 20.6833 6.88667 21.21 8.1C21.7367 9.31333 22 10.6133 22 12C22 13.3867 21.7367 14.6867 21.21 15.9C20.6833 17.1133 19.97 18.17 19.07 19.07C18.17 19.97 17.1133 20.6833 15.9 21.21C14.6867 21.7367 13.3867 22 12 22Z',1],
+ calF:[64,'M13.3333 58.6673C11.8578 58.6673 10.6044 58.1429 9.57333 57.094C8.54222 56.0451 8.01778 54.7918 8 53.334V16.0007C8 14.5429 8.52444 13.2895 9.57333 12.2407C10.6222 11.1918 11.8756 10.6673 13.3333 10.6673H16V5.33398H21.3333V10.6673H42.6667V5.33398H48V10.6673H50.6667C52.1422 10.6673 53.3956 11.1918 54.4267 12.2407C55.4756 13.2895 56 14.5429 56 16.0007V53.334C56 54.7918 55.4756 56.0451 54.4267 57.094C53.3778 58.1429 52.1244 58.6673 50.6667 58.6673H13.3333ZM29.2 48.934L44.2667 33.8673L40.4 30.0007L29.2 41.2007L23.6 35.6007L19.7333 39.4673L29.2 48.934Z',1],
+ cardF:[64,'M58.6693 15.9993V47.9994C58.6693 49.4571 58.1448 50.7105 57.0959 51.7593C56.0471 52.8082 54.7937 53.3327 53.3359 53.3327H10.6693C9.21149 53.3327 7.95816 52.8082 6.90927 51.7593C5.86038 50.7105 5.33594 49.4571 5.33594 47.9994V15.9993C5.33594 14.5416 5.86038 13.2882 6.90927 12.2393C7.95816 11.1905 9.21149 10.666 10.6693 10.666H53.3359C54.8115 10.666 56.0648 11.1905 57.0959 12.2393C58.1448 13.2882 58.6693 14.5416 58.6693 15.9993ZM10.6693 21.3327H53.3359V31.9993H10.6693Z',1],
+ cashF:[64,'M18.6641 42.666C17.2063 42.666 15.953 42.1416 14.9041 41.0927C13.8552 40.0438 13.3307 38.7905 13.3307 37.3327V15.9993C13.3307 14.5416 13.8552 13.2882 14.9041 12.2393C15.953 11.1905 17.2063 10.666 18.6641 10.666H55.9974C57.473 10.666 58.7263 11.1905 59.7574 12.2393C60.8063 13.2882 61.3307 14.5416 61.3307 15.9993V37.3327C61.3307 38.7905 60.8063 40.0438 59.7574 41.0927C58.7085 42.1416 57.4552 42.666 55.9974 42.666H18.6641ZM37.3307 34.666C35.1085 34.666 33.2152 33.8838 31.6507 32.3193C30.0863 30.7549 29.313 28.8705 29.3307 26.666C29.3485 24.4616 30.1307 22.5682 31.6774 20.986C33.2241 19.4038 35.1085 18.6305 37.3307 18.666C39.553 18.7016 41.4463 19.4838 43.0107 21.0127C44.5752 22.5416 45.3485 24.426 45.3307 26.666C45.313 28.906 44.5307 30.7994 42.9841 32.346C41.4374 33.8927 39.553 34.666 37.3307 34.666ZM53.3307 53.3327H7.9974C6.53962 53.3327 5.28628 52.8082 4.2374 51.7593C3.18851 50.7105 2.66406 49.4571 2.66406 47.9994V18.666H7.9974V47.9994H53.3307V53.3327Z',1],
+ tagF:[44,'M39.2307 26.1243L26.1224 39.2327C25.7557 39.5993 25.3463 39.8744 24.8941 40.0577C24.4418 40.241 23.9835 40.3327 23.5191 40.3327C23.0546 40.3327 22.5963 40.241 22.1441 40.0577C21.6918 39.8744 21.2763 39.5993 20.8974 39.2327L4.7274 23.0627C4.38517 22.7205 4.1224 22.3293 3.93906 21.8893C3.75573 21.4493 3.66406 20.9849 3.66406 20.496V7.33268C3.66406 6.31824 4.02462 5.45657 4.74573 4.74768C5.46684 4.03879 6.32851 3.67824 7.33073 3.66602H20.4941C20.983 3.66602 21.4596 3.76379 21.9241 3.95935C22.3885 4.1549 22.7796 4.42379 23.0974 4.76602L39.2307 20.9543C39.5974 21.321 39.8663 21.7366 40.0374 22.201C40.2085 22.6655 40.2941 23.1238 40.2941 23.576C40.2941 24.0282 40.2085 24.4805 40.0374 24.9327C39.8663 25.3849 39.5974 25.7821 39.2307 26.1243ZM23.8307 32.0827L30.2474 25.666C30.5896 25.3238 30.8585 24.9266 31.0541 24.4743C31.2496 24.0221 31.3474 23.5332 31.3474 23.0077C31.3474 21.9688 30.9807 21.0827 30.2474 20.3493C29.5141 19.616 28.628 19.2493 27.5891 19.2493C27.0146 19.2493 26.4402 19.4144 25.8657 19.7444C25.2913 20.0744 24.613 20.6427 23.8307 21.4493C22.9141 20.5938 22.1991 20.0132 21.6857 19.7077C21.1724 19.4021 20.6346 19.2493 20.0724 19.2493C19.0335 19.2493 18.1474 19.616 17.4141 20.3493C16.6807 21.0827 16.3141 21.9688 16.3141 23.0077C16.3141 23.5332 16.4118 24.0221 16.6074 24.4743C16.803 24.9266 17.0718 25.3238 17.4141 25.666L23.8307 32.0827ZM11.9141 14.666C12.6841 14.666 13.3318 14.3971 13.8574 13.8593C14.383 13.3216 14.6518 12.6738 14.6641 11.916C14.6763 11.1582 14.4074 10.5105 13.8574 9.97268C13.3074 9.4349 12.6596 9.16602 11.9141 9.16602C11.1685 9.16602 10.5207 9.4349 9.97073 9.97268C9.42073 10.5105 9.15184 11.1582 9.16406 11.916C9.17628 12.6738 9.44517 13.3216 9.97073 13.8593C10.4963 14.3971 11.1441 14.666 11.9141 14.666Z',1],
  drop:[50,'M25.0026 31.2507L14.5859 20.834H35.4193L25.0026 31.2507Z'],
  back:[44,'M14.3484 23.834L24.6151 34.1007L22.0026 36.6673L7.33594 22.0007L22.0026 7.33398L24.6151 9.90065L14.3484 20.1673H36.6693V23.834H14.3484Z'],
  home:[44,'M7.33594 38.5V16.5L22.0026 5.5L36.6693 16.5V38.5H25.6693V25.6667H18.3359V38.5H7.33594Z'],
@@ -315,7 +328,9 @@ const P={
  undo:[44,'M12.8359 34.834V31.1673H25.8526C27.7776 31.1673 29.4505 30.5562 30.8714 29.334C32.2922 28.1118 33.0026 26.584 33.0026 24.7507C33.0026 22.9173 32.2922 21.3895 30.8714 20.1673C29.4505 18.9451 27.7776 18.334 25.8526 18.334H14.3026L19.0693 23.1007L16.5026 25.6673L7.33594 16.5007L16.5026 7.33398L19.0693 9.90065L14.3026 14.6673H25.8526C28.8165 14.6673 31.3602 15.6298 33.4839 17.5548C35.6075 19.4798 36.6693 21.8784 36.6693 24.7507C36.6693 27.6229 35.6075 30.0215 33.4839 31.9465C31.3602 33.8715 28.8165 34.834 25.8526 34.834H12.8359Z'],
  person88:[88,'M33.6574 39.7097C30.773 36.8252 29.3307 33.3663 29.3307 29.333C29.3307 25.2997 30.773 21.853 33.6574 18.993C36.5418 16.133 39.9885 14.6908 43.9974 14.6663C48.0063 14.6419 51.4652 16.0841 54.3741 18.993C57.283 21.9019 58.713 25.3485 58.6641 29.333C58.6152 33.3174 57.1852 36.7641 54.3741 39.673C51.563 42.5819 48.1041 44.0241 43.9974 43.9997C39.8907 43.9752 36.4441 42.5452 33.6574 39.7097ZM14.6641 73.333V63.0663C14.6641 60.9885 15.2018 59.0819 16.2774 57.3463C17.353 55.6108 18.7707 54.2785 20.5307 53.3497C24.3196 51.443 28.1696 50.0252 32.0807 49.0963C35.9918 48.1674 39.9641 47.6908 43.9974 47.6663C48.0307 47.6419 52.003 48.1185 55.9141 49.0963C59.8252 50.0741 63.6752 51.4919 67.4641 53.3497C69.2241 54.2785 70.6418 55.6108 71.7174 57.3463C72.7929 59.0819 73.3307 60.9885 73.3307 63.0663V73.333H14.6641Z']
 };
-const ic=(n,s,c)=>{const [vb,d]=P[n];return `<svg width="${s}" height="${s}" viewBox="0 0 ${vb} ${vb}" fill="${c||'currentColor'}" aria-hidden="true"><path d="${d}"/></svg>`};
+const ic=(n,s,c,cls)=>{const [vb,d,eo]=P[n];return `<svg ${cls?`class="${cls}"`:''} width="${s}" height="${s}" viewBox="0 0 ${vb} ${vb}" fill="${c||'currentColor'}" aria-hidden="true"><path ${eo?'fill-rule="evenodd" clip-rule="evenodd"':''} d="${d}"/></svg>`};
+/* 누르면 outlined → filled 로 바뀌는 아이콘 쌍 */
+const ic2=(o,f,s,c)=>`<span class="ico">${ic(o,s,c,'o')}${ic(f,s,c,'f')}</span>`;
 
 /* ---------- 데이터 ---------- */
 const CHIPS=[['standard','스탠다드 룸'],['deluxe','디럭스 룸'],['deluxeDouble','디럭스 더블 룸'],['twin','트윈 룸'],['suite','스위트 룸'],['residence','레지던스 룸']];
@@ -389,9 +404,9 @@ const keypad=()=>`<div class="keys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button class=
 /* ---------- 화면 ---------- */
 const V={
 home:()=>`${hdr()}<h1 class="title h90">안녕하세요.<br>파라다이스 모텔입니다.</h1>
- <button class="menu g-purple" style="top:708px" data-a="start"><span class="t">${ic('start',60)}이용 시작</span><span class="d">자고 가거나, 쉬고 가기</span></button>
- <button class="menu g-dark" style="top:972px" data-a="na"><span class="t">${ic('checkout',60)}체크아웃</span><span class="d">키 반납, 퇴실하기</span></button>
- <button class="menu g-light" style="top:1236px" data-a="na"><span class="t">${ic('lookup',60)}객실번호 조회</span></button>
+ <button data-press class="menu g-purple" style="top:708px" data-a="start"><span class="t">${ic2('start','startF',60)}이용 시작</span><span class="d">자고 가거나, 쉬고 가기</span></button>
+ <button data-press class="menu g-dark" style="top:972px" data-a="na"><span class="t">${ic('checkout',60)}체크아웃</span><span class="d">키 반납, 퇴실하기</span></button>
+ <button data-press class="menu g-light" style="top:1236px" data-a="na"><span class="t">${ic('lookup',60)}객실번호 조회</span></button>
  ${ftr(false)}`,
 
 people:()=>{const over=S.people>MAX_PEOPLE;return `${hdr()}${title('몇 명이 이용하시나요?','h90')}
@@ -400,12 +415,12 @@ people:()=>{const over=S.people>MAX_PEOPLE;return `${hdr()}${title('몇 명이 �
  ${cta('다음','next-people',over)}${ftr()}`},
 
 reserve:()=>`${hdr()}${title('미리 예약 하셨나요?','h90')}
- <button class="choice g-dark" style="left:60px" data-a="pick" data-v="pre"><span class="t">${ic('calChk',64)}미리 예약</span><span class="d">예약 조회 후 이용</span></button>
- <button class="choice g-dark" style="left:568px" data-a="pick" data-v="walkin"><span class="t">${ic('x64',64)}예약 안 함</span><span class="d">결제 후 이용</span></button>${ftr()}`,
+ <button data-press class="choice g-dark" style="left:60px" data-a="pick" data-v="pre"><span class="t">${ic2('calChk','calF',64)}미리 예약</span><span class="d">예약 조회 후 이용</span></button>
+ <button data-press class="choice g-dark" style="left:568px" data-a="pick" data-v="walkin"><span class="t">${ic('x64',64)}예약 안 함</span><span class="d">결제 후 이용</span></button>${ftr()}`,
 
 stay:()=>`${hdr()}${title('얼마나 머무르세요?','h90')}
- <button class="choice g-dark" style="left:60px" data-a="pick" data-v="stay"><span class="t">${ic('moon',64)}숙박</span><span class="d">자고 가기</span></button>
- <button class="choice g-dark" style="left:568px" data-a="pick" data-v="rest"><span class="t">${ic('clock',64)}대실</span><span class="d">쉬었다 가기</span></button>${ftr()}`,
+ <button data-press class="choice g-dark" style="left:60px" data-a="pick" data-v="stay"><span class="t">${ic2('moon','moonF',64)}숙박</span><span class="d">자고 가기</span></button>
+ <button data-press class="choice g-dark" style="left:568px" data-a="pick" data-v="rest"><span class="t">${ic2('clock','clockF',64)}대실</span><span class="d">쉬었다 가기</span></button>${ftr()}`,
 
 nights:()=>{const over=S.nights>MAX_NIGHTS;return `${hdr()}${title('얼마나 머무르시나요?','h90')}
  ${stepper({top:783,icon:'cal',label:'이용 기간',act:'nights',v:S.nights,min:1,unit:'박',plusDis:over})}
@@ -472,9 +487,9 @@ idDone:()=>{const n=S.guests,c=S.ok,all=c>=n;return `${hdr()}${title(all&&S.appr
 
 payMethod:()=>`${hdr()}${title('결제 수단을 선택해주세요.','h90')}
  <div class="paytot"><span>총 결제 금액</span><b>${won(total())}</b></div>
- <button class="pm g-dark" style="left:60px" data-a="pay" data-v="card">${ic('card',64)}카드</button>
- <button class="pm g-dark" style="left:568px" data-a="pay" data-v="cash">${ic('cash',64)}현금</button>
- <button class="mile" data-a="pay" data-v="mile">${ic('tag',44,'#1F1F1F')}마일리지</button>${ftr()}`,
+ <button data-press class="pm g-dark" style="left:60px" data-a="pay" data-v="card">${ic2('card','cardF',64)}카드</button>
+ <button data-press class="pm g-dark" style="left:568px" data-a="pay" data-v="cash">${ic2('cash','cashF',64)}현금</button>
+ <button data-press class="mile" data-a="pay" data-v="mile">${ic2('tag','tagF',44,'#1F1F1F')}마일리지</button>${ftr()}`,
 
 cardIn:()=>`${hdr()}${title('결제가 진행중이에요.<br>서명 패드 동작 시 서명해주세요.')}
  <div class="content" style="top:520px">${totalRow()}${paySteps(1)}
@@ -575,7 +590,7 @@ const A={
  people:d=>{S.people=Math.max(1,S.people+d);if(S.people>MAX_PEOPLE+1)S.people=MAX_PEOPLE+1;S.guests=Math.min(S.people,MAX_PEOPLE);paint(false)},
  'next-people':()=>show('reserve'),
  pick:(d,el)=>{const v=el.dataset.v;if(v==='pre'||v==='rest'){unavailable(v==='pre'?'이번 테스트에서는 ‘예약 안 함’으로 진행해주세요.':'이번 테스트에서는 ‘숙박’으로 진행해주세요.');return}
-  el.classList.remove('g-dark');el.classList.add('g-purple');log('pick',v);later(()=>show(v==='walkin'?'stay':'nights'),350)},
+  el.classList.remove('g-dark');el.classList.add('g-purple','pressed','keep');log('pick',v);later(()=>show(v==='walkin'?'stay':'nights'),350)},
  nights:d=>{S.nights=Math.min(MAX_NIGHTS+1,Math.max(1,S.nights+d));paint(false)},
  'next-nights':()=>show('room'),
  chip:(d,el)=>{S.chip=el.dataset.v;log('chip',S.chip);paint(false)},
@@ -606,7 +621,7 @@ const A={
    mt(()=>{S.ok=S.guests;S.approved=true;log('approve','직원 원격 인증');show('idDone')},3000)},4000)},
  'to-pay':()=>show('payMethod'),
  pay:(d,el)=>{const v=el.dataset.v;if(v!=='card'){unavailable('지금은 카드 결제만 할 수 있어요. 현금·마일리지 결제는 직원에게 문의해주세요.');return}
-  el.classList.remove('g-dark');el.classList.add('g-purple');log('pay','card');later(()=>show('cardIn'),350)},
+  el.classList.remove('g-dark');el.classList.add('g-purple','pressed','keep');log('pay','card');later(()=>show('cardIn'),350)},
  insert:()=>{log('card','insert');show(total()>SIGN_LIMIT?'sign':'cardOut')},
  van:()=>{log('card','VAN 취소');show('cardFail')},
  'pay-retry':()=>pop({title:'결제 카드를 먼저 빼주세요',text:'카드가 꽂힌 채로 다시 결제하면 결제가 정상적으로 되지 않아요. 카드를 뺀 뒤 [확인]을 눌러주세요.',btns:`<button class="btn pri" data-a="retry-ok">확인</button>`,top:640}),
@@ -626,6 +641,10 @@ function noticeModal(){pop({title:'객실 이용 전 꼭 확인해주세요',box
 document.getElementById('stage').addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.disabled)return;const a=el.dataset.a;
  if(el.closest('.ftr')&&modal&&a!=='staff')closeModal();
  const f=A[a];if(f){f(+el.dataset.d||0,el);if(!['key','term','people','nights','late','guests','sign-clear'].includes(a))log('tap',a)}});
+
+/* 누르는 동안 아이콘을 filled로 */
+document.getElementById('stage').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-press]');if(b)b.classList.add('pressed')});
+['pointerup','pointercancel','pointerleave','pointerout'].forEach(t=>document.getElementById('stage').addEventListener(t,e=>{if(t==='pointerout'&&e.target.closest('[data-press]')&&e.relatedTarget&&e.target.closest('[data-press]').contains(e.relatedTarget))return;document.querySelectorAll('.pressed:not(.keep)').forEach(b=>setTimeout(()=>b.classList.remove('pressed'),t==='pointerup'?150:0))}));
 
 /* 방 카드 옆으로 밀기 → 구조·편의 시설 */
 let sw=null;
