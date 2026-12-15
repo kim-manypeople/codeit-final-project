@@ -401,6 +401,11 @@ function infoSteps(c){const lab=['차량번호 수집','마일리지 적립'];le
  return `<div class="steps" style="width:auto">${h}</div>`}
 const keypad=()=>`<div class="keys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button class="key" data-a="key" data-k="${n}">${n}</button>`).join('')}<button class="key fn" data-a="key" data-k="clr">전체 삭제</button><button class="key" data-a="key" data-k="0">0</button><button class="key fn" data-a="key" data-k="bs">${ic('bs',52,'#303A44')}</button></div>`;
 
+/* 객실 배정중 GIF: 들어올 때마다 첫 프레임부터 재생되도록 매번 새 blob 주소를 씀 */
+let gifBlob=null,gifUrl=null;
+fetch('img/assigning.gif').then(r=>r.blob()).then(b=>gifBlob=b).catch(()=>{});
+function gifSrc(){if(!gifBlob)return 'img/assigning.gif?'+Date.now();if(gifUrl)URL.revokeObjectURL(gifUrl);gifUrl=URL.createObjectURL(gifBlob);return gifUrl}
+
 /* ---------- 화면 ---------- */
 const V={
 home:()=>`${hdr()}<h1 class="title h90">안녕하세요.<br>파라다이스 모텔입니다.</h1>
@@ -440,7 +445,7 @@ late:()=>`${hdr()}${title('늦은 퇴실이 필요하세요?','h90')}
  ${cta('다음','next-late')}${ftr()}`,
 
 assigning:()=>`${hdr()}${title('객실을 배정중이에요.','h90')}
- <img class="abs" src="img/assigning.jpg" alt="" style="left:348px;top:732px;width:384px;height:384px">
+ <img class="abs" src="${gifSrc()}" alt="" style="left:348px;top:732px;width:384px;height:384px">
  <p class="empty" style="top:1188px">결제 완료 화면에서<br>객실번호를 꼭 확인해주세요.</p>${ftr()}`,
 
 summary:()=>{const r=room();let rows=`<div class="r"><span>기본 금액</span><b>${won2(r.price)}</b></div>`;
@@ -557,7 +562,7 @@ function back(){if(!hist.length)return;clearTimers();closeModal();cur=hist.pop()
 function goHome(){reset();cur='home';hist=[];clearTimers();closeModal();paint(true);log('home','home')}
 
 const enter={
- assigning:()=>later(()=>show('summary'),2200),
+ assigning:()=>later(()=>show('summary'),5200), // GIF에서 가구가 다 놓일 때까지(약 5초) 보여줌
  idScan:()=>{S.scanOk=false;paint(false);later(()=>scanDone(),3500)},
  complete:()=>{let n=5;every(()=>{n--;const c=document.getElementById('count');if(c)c.textContent=`${n}초 후 홈으로 이동`;if(n<=0)goHome()},1000)}
 };
